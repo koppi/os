@@ -259,11 +259,11 @@ int koppios_vsscanf(const char *str, const char *fmt, va_list ap)
 /*
  * Both spellings, defined with explicit assembler names.
  *
- * glibc's <stdio.h> redirects sscanf to __isoc23_sscanf when C23 scanf
- * semantics are selected (they are, with these headers), so a plain
- * `int sscanf(...)` definition here would be emitted *as* __isoc23_sscanf
- * and collide with the second one. Naming the symbols directly sidesteps the
- * redirect and defines both, so an object compiled either way links.
+ * glibc's <stdio.h> redirects sscanf to __isoc99_sscanf (C99, older GCC)
+ * or __isoc23_sscanf (C23, newer GCC), so a plain `int sscanf(...)`
+ * definition here would be emitted under one of those names and collide with
+ * the explicit one. Naming the symbols directly sidesteps the redirect and
+ * defines all three spellings, so an object compiled either way links.
  */
 static int sscanf_impl(const char *str, const char *fmt, va_list ap) {
     return koppios_vsscanf(str, fmt, ap);
@@ -280,6 +280,15 @@ int koppios_sscanf(const char *str, const char *fmt, ...) {
 
 int koppios_isoc23_sscanf(const char *str, const char *fmt, ...) __asm__("__isoc23_sscanf");
 int koppios_isoc23_sscanf(const char *str, const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    int n = sscanf_impl(str, fmt, ap);
+    va_end(ap);
+    return n;
+}
+
+int koppios_isoc99_sscanf(const char *str, const char *fmt, ...) __asm__("__isoc99_sscanf");
+int koppios_isoc99_sscanf(const char *str, const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
     int n = sscanf_impl(str, fmt, ap);

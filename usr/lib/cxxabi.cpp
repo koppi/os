@@ -22,7 +22,8 @@
 
 #include <lib/stdio.h>
 #include <lib/stdlib.h>
-#include <new> // std::align_val_t only -- header-only, no OS dependency
+#include <bits/allocator.h> // std::allocator, without <memory>'s <cstdio> conflicts
+#include <new>   // std::align_val_t only -- header-only, no OS dependency
 
 void *operator new(size_t size) {
     return malloc(size);
@@ -137,6 +138,12 @@ void *__dso_handle = 0;
  * (bits/functexcept.h), so it is all provided up front rather than grown one
  * link error at a time as more STL headers get used. */
 namespace std {
+
+/* GCC 11 still has `extern template class allocator<char>` even in C++20, so
+ * its (trivial) allocator constructors/destructors are left out of line and
+ * normally live in libstdc++.so, which this target does not link. Provide
+ * them here; on GCC 12+ they are inline and this is a harmless no-op. */
+template class allocator<char>;
 
 [[noreturn]] static void halt(const char *what) {
     printf((char *) "libstdc++: fatal: %s\n", (char *) what);

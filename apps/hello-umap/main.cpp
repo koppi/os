@@ -57,7 +57,7 @@ int main() {
     for (int i = 0; i < N; i++) {
         m[i] = i * 3 + 1;
     }
-    if (m.size() != (size_t) N) {
+    if (m.size() != (std::size_t) N) {
         put("FAIL size after insert\n");
         ok = false;
     }

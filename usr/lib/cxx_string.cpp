@@ -22,6 +22,11 @@
  */
 #include <string>
 
+// GCC 12 split the cold path out of basic_string::_M_replace; older
+// libstdc++ has no _M_replace_cold and instantiates the whole template
+// inline for C++20 instead.
+#if __GNUC__ >= 12
 template void std::basic_string<char>::_M_replace_cold(
     char *, std::basic_string<char>::size_type, const char *,
     std::basic_string<char>::size_type, std::basic_string<char>::size_type);
+#endif

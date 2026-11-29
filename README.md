@@ -1320,7 +1320,7 @@ and produces the bootable, self-contained `os.iso`.
 
 Toolchain: system `gcc -m32` / GNU `ld` (`-melf_i386`). The `.S` stubs are
 assembled by `gcc` (GNU `as`) — no NASM needed.
-Kernel flags: `-O3 -std=gnu23 -ffreestanding -fno-builtin -nodefaultlibs
+Kernel flags: `-O3 -std=gnu2x -ffreestanding -fno-builtin -nodefaultlibs
 -fno-stack-protector -fno-omit-frame-pointer -m32`, warnings as errors
 (`-Werror -Wall -Wextra -Wunused -pedantic -pedantic-errors`), `-DDEBUG`.
 

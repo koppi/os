@@ -8,7 +8,7 @@ LD=ld
 # compiled libstdc++.a).
 CXXFLAGS += -Wall -g -Wextra -Werror -std=gnu++20 -m32 -fno-builtin
 CXXFLAGS += -fno-exceptions -fno-rtti -fno-use-cxa-atexit -fno-threadsafe-statics
-CXXFLAGS += -fno-pic -fno-pie -fno-stack-protector -nostdlib -I ../../usr/include/lib
+CXXFLAGS += -fno-pic -fno-pie -fno-stack-protector -nostdlib
 
 LDFLAGS += -melf_i386 -T hello_stl.lds -Map hello_stl.map
 

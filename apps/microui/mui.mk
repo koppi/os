@@ -33,7 +33,7 @@ LD = ld
 
 MUI = ../microui
 
-CFLAGS  = -m32 -std=gnu23 -O2 -pipe -ffreestanding -fno-builtin -nostdlib \
+CFLAGS  = -m32 -std=gnu2x -O2 -pipe -ffreestanding -fno-builtin -nostdlib \
           -fno-pic -fno-pie -fno-stack-protector -fno-common \
           -Wall -Wextra -Werror -Wno-pointer-to-int-cast \
           -I $(MUI) -I $(MUI)/shim -I ../../usr/include/lib -I ../../usr/include -I ../../include
@@ -45,7 +45,7 @@ MUFLAGS = $(filter-out -Werror,$(CFLAGS))
 # printf.c is built exactly as apps/doom and apps/chipnomad build it: against
 # Doom's shim headers only, which is where its own <printf.h> and the
 # printf_config.h beside it live.
-PRINTFFLAGS = -m32 -std=gnu23 -O2 -pipe -ffreestanding -fno-builtin -nostdlib \
+PRINTFFLAGS = -m32 -std=gnu2x -O2 -pipe -ffreestanding -fno-builtin -nostdlib \
               -fno-pic -fno-pie -fno-stack-protector -w -I ../doom/shim
 
 LDFLAGS = -melf_i386 -T $(APP).lds -Map $(APP).map

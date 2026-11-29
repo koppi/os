@@ -5,9 +5,12 @@
  *        cxxabi.cpp shim (operator new/delete, the std::__throw_* error
  *        paths) that makes them link.
  */
-#include <stdio.h>
+// Like the other real-STL apps, do not include our own <stdio.h> here: the
+// real libstdc++ headers declare the libc names with different signatures.
 #include <vector>
 #include <algorithm>
+
+extern "C" int printf(const char *format, ...);
 
 int main() {
     std::vector<int> v;

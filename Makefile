@@ -44,7 +44,7 @@ CFLAGS += -O3
 CFLAGS += -DDEBUG
 CFLAGS += -Werror
 CFLAGS += -Wall -Wextra -Wunused -Wno-pointer-to-int-cast -pedantic -pedantic-errors
-CFLAGS += -m32 -std=gnu23 -pipe -fno-stack-protector
+CFLAGS += -m32 -std=gnu2x -pipe -fno-stack-protector
 CFLAGS += -finline-functions -Wno-missing-field-initializers
 CFLAGS += -fno-omit-frame-pointer -ffreestanding -fno-builtin
 CFLAGS += -nodefaultlibs
@@ -132,7 +132,7 @@ all: libc apps $(KERNEL)
 libc:
 	$(MAKE) -C usr/lib
 
-apps:
+apps: libc
 	$(MAKE) -C apps
 
 # The boot RAM disk: the whole userland, packed into a FAT16 image that GRUB

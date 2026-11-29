@@ -431,6 +431,7 @@ unsigned long __isoc23_strtoul(const char *nptr, char **endptr, int base) { retu
 #ifndef KOPPIOS_APP_STDIO
 
 int sscanf(const char *str, const char *format, ...);
+int __isoc99_sscanf(const char *str, const char *format, ...);
 int __isoc23_sscanf(const char *str, const char *format, ...);
 
 static int vsscanf_impl(const char *str, const char *format, va_list ap) {
@@ -480,6 +481,16 @@ static int vsscanf_impl(const char *str, const char *format, va_list ap) {
 }
 
 int sscanf(const char *str, const char *format, ...) {
+    va_list ap;
+    va_start(ap, format);
+    int n = vsscanf_impl(str, format, ap);
+    va_end(ap);
+    return n;
+}
+
+/* GCC 11's C99 headers redirect sscanf to __isoc99_sscanf; GCC 14's C23
+ * headers use __isoc23_sscanf instead. Both are this same implementation. */
+int __isoc99_sscanf(const char *str, const char *format, ...) {
     va_list ap;
     va_start(ap, format);
     int n = vsscanf_impl(str, format, ap);

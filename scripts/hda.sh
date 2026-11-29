@@ -153,7 +153,7 @@ fi
 # qtlua: Lua with the Qt6 Lua bindings of tsujikiri-qt (apps/qt-lua; needs a checkout of that repo next
 # to this one, or TSUJIKIRI_QT6=/path). The scripts come from its koppios/scripts.
 # Run `qtlua` for the widgets demo or `qtlua /rd/selftest.lua` for the check of the bindings.
-TSUJIKIRI_QT6=${TSUJIKIRI_QT6:-$(for d in ../tsujikiri-qt6 ../tsujikiri-qt; do [ -d "$d/koppios/scripts" ] && { echo "$d"; break; }; done)}
+TSUJIKIRI_QT6=${TSUJIKIRI_QT6:-$(for d in ../tsujikiri-qt6 ../tsujikiri-qt; do [ -d "$d/koppios/scripts" ] && { echo "$d"; break; }; done; true)}
 if [ -f apps/qt-lua/qtlua ] && ! skip qtlua; then
     mcopy -i "$IMG" -D o apps/qt-lua/qtlua                     ::qtlua
     for s in qtlua selftest; do

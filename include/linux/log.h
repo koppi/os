@@ -10,6 +10,13 @@
 #include <asm/io.h>
 #include <linux/pit.h>
 
+/* __FILE_NAME__ is predefined by GCC 12+, but the kernel also builds with
+ * older compilers where it is missing. */
+#ifndef __FILE_NAME__
+#define __FILE_NAME__ \
+	(__builtin_strrchr(__FILE__, '/') ? __builtin_strrchr(__FILE__, '/') + 1 : __FILE__)
+#endif
+
 /* Use as as defined in RFC5424:
 
            Numerical         Severity
