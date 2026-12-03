@@ -750,7 +750,7 @@ int access(const char *pathname, int mode) {
 }
 
 /* libstdc++'s <bits/atomic_wait.h> uses a raw syscall(SYS_futex, ...) as
- * a fast path when it believes real Linux futexes are available; it
+ * a fast path when it believes real os futexes are available; it
  * always has a portable fallback (a plain spin/yield loop) for when that
  * fast path fails. Returning -1/ENOSYS unconditionally forces every
  * caller onto that fallback, which is exactly the busy-wait behavior

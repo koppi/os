@@ -58,7 +58,7 @@
 #endif
 
 
-#if defined(LUA_USE_LINUX)
+#if defined(LUA_USE_os)
 #define LUA_USE_POSIX
 #define LUA_USE_DLOPEN		/* needs an extra library: -ldl */
 #endif

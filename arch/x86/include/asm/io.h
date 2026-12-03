@@ -8,7 +8,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /**
  * @brief Read one byte from an I/O port.

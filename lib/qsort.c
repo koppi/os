@@ -5,8 +5,8 @@
  * The comparator is passed through as the reentrant version's opaque argument,
  * so there is only one sort implementation to maintain.
  */
-#include <linux/types.h>
-#include <linux/stdlib.h>
+#include <os/types.h>
+#include <os/stdlib.h>
 
 
 static int compare_wrapper(const void* a, const void* b, void* arg)

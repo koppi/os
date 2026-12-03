@@ -12,22 +12,22 @@
  * threads off the shared run queue in parallel with the BSP.
  */
 #include <asm/percpu.h>
-#include <linux/acpi.h>
+#include <os/acpi.h>
 #include <asm/apic.h>
 #include <asm/idt.h>
-#include <linux/sched.h>
-#include <linux/spinlock.h>
+#include <os/sched.h>
+#include <os/spinlock.h>
 
 #include <asm/fpu.h>
-#include <linux/mm.h>
-#include <linux/kheap.h>
+#include <os/mm.h>
+#include <os/kheap.h>
 #include <asm/paging.h>
 #include <asm/gdt.h>
 #include <asm/tss.h>
-#include <linux/string.h>
-#include <linux/cmdline.h>
+#include <os/string.h>
+#include <os/cmdline.h>
 #include <asm/pat.h>
-#include <linux/log.h>
+#include <os/log.h>
 
 cpu_t cpus[MAX_CPU];
 int   ncpu = 1;

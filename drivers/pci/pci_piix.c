@@ -7,11 +7,11 @@
  * into a known state (IDE decode + bus mastering on), logging the routing and
  * timing registers that are handy when debugging IRQ delivery.
  */
-#include <linux/pci.h>
-#include <linux/pci_piix.h>
+#include <os/pci.h>
+#include <os/pci_piix.h>
 
 #include <asm/io.h>
-#include <linux/log.h>
+#include <os/log.h>
 
 void piix_host_probe(pci_device_t *d) {
     /* The 82441FX is the DRAM controller + host bridge; nothing to program.

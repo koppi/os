@@ -17,7 +17,7 @@
 #ifndef STDIO_H
 #define STDIO_H
 
-#include "../../../include/linux/types.h"
+#include "../../../include/os/types.h"
 
 typedef struct {
     char name[32];

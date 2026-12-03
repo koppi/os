@@ -113,7 +113,7 @@ each is on.
   local interrupts off (never preempted mid-section) but *spins* with them on,
   so a lock waiter still services TLB-shootdown IPIs. One lock per subsystem:
   physical allocator, page-table window, kernel heap, VMM, scheduler, process
-  lifecycle, VFS and the console — [`include/linux/spinlock.h`](include/linux/spinlock.h). System-call
+  lifecycle, VFS and the console — [`include/os/spinlock.h`](include/os/spinlock.h). System-call
   entry is a **trap gate** so a syscall blocked on a lock stays interruptible.
 * **TLB-shootdown IPIs** (vector `0xFD`): every `vmm_unmap*` / kernel-mapping
   change flushes locally, broadcasts via `lapic_ipi_allbutself` and waits for
@@ -159,7 +159,7 @@ each is on.
   idles, and the thread is picked up again within a tick of the deadline. The
   timer now fires every 8.1 ms.
 * Processes (flat binaries loaded from the filesystem) — [`kernel/proc.c`](kernel/proc.c)
-* Threads — [`thread.c`](include/linux/thread.h)
+* Threads — [`thread.c`](include/os/thread.h)
 * **Userspace threading**: `thread_create`/`thread_join`/`thread_yield`
   (syscalls 32-34, `create_user_thread()` in [`kernel/proc.c`](kernel/proc.c)) expose the
   process/thread-ring split above to ring 3 — a process was already "an
@@ -192,13 +192,13 @@ each is on.
   them (real Qt6 hit it: a 518 KB `QImage`, then a `QThreadPool` worker, then a
   not-present fault re-reading the image). Secondary threads now get a *slot*
   in a reserved per-process region, `[100 MiB, 128 MiB)` (`UTHREAD_REGION_*` in
-  [`mm.h`](include/linux/mm.h)) — above the highest address the main heap can reach (it is
+  [`mm.h`](include/os/mm.h)) — above the highest address the main heap can reach (it is
   clamped to the kernel heap at 96 MiB), below the boot RAM disk. A slot is
   guard / 256 KiB user stack / guard / 16 KiB kernel stack / guard / a 512 KiB
-  heap window (`PROC_THREAD_*` in [`include/linux/proc.h`](include/linux/proc.h)), 36 of them per process.
+  heap window (`PROC_THREAD_*` in [`include/os/proc.h`](include/os/proc.h)), 36 of them per process.
   **One heap per process, not one per thread.** Every `malloc`/`free`/
   `realloc` and `fopen` handle of a process resolves to the *main* thread's
-  arena (`proc_heap_thread()` in [`include/linux/proc.h`](include/linux/proc.h)): memory one thread
+  arena (`proc_heap_thread()` in [`include/os/proc.h`](include/os/proc.h)): memory one thread
   allocates has to be usable and freeable by another, and has to outlive the
   thread that allocated it, which a per-thread arena cannot promise. Each
   thread still has its own private arena inside its slot; it is simply no
@@ -401,7 +401,7 @@ ports are still probed just once at boot. Try it from the QEMU monitor:
   See **Booting on real hardware (ThinkPad T470s …)** below.
 
 * **Raw access and partitions** — [`block/blk.c`](block/blk.c) gives ring 3 whole-disk sector access
-  (syscalls 46–49, [`include/linux/blk.h`](include/linux/blk.h): list, read, write, flush/rescan), which is
+  (syscalls 46–49, [`include/os/blk.h`](include/os/blk.h): list, read, write, flush/rescan), which is
   what the installer partitions and formats a disk with; only real disks may be written, never the
   RAM disk, the payload or a floppy. The `lsblk` console command lists the devices. The FAT driver
   also looks inside an MBR or a GPT for a FAT volume, so a disk the installer made mounts as `/hda`.
@@ -566,7 +566,7 @@ for anything more (there is no TLS or resolver cache).
 
 ### Graphics / UI
 * [`lib/microui.c`](lib/microui.c) immediate-mode UI + [`drivers/video/renderer.c`](drivers/video/renderer.c)
-* [`include/linux/ssfn.h`](include/linux/ssfn.h) Scalable Screen Font renderer; the GNU Unifont
+* [`include/os/ssfn.h`](include/os/ssfn.h) Scalable Screen Font renderer; the GNU Unifont
   ([`lib/fonts/unifont.sfn`](lib/fonts/unifont.sfn)) is linked into the kernel as `font.o`.
 * BMP loader — [`drivers/video/bmp.c`](drivers/video/bmp.c) (e.g. [`drivers/video/mouse.bmp`](drivers/video/mouse.bmp) cursor)
 * **Full-screen grab** — a ring-3 program can take the whole display away from
@@ -580,7 +580,7 @@ for anything more (there is no TLS or resolver cache).
   ([`kernel/proc.c`](kernel/proc.c)) drops the grab when it reaps the process, so a program
   that faults mid-frame cannot freeze the display. This is what
   [`apps/doom`](apps/doom) renders through.
-* **Window manager** — [`drivers/video/wm.c`](drivers/video/wm.c) / [`include/linux/wm.h`](include/linux/wm.h): the same 8-bpp surface,
+* **Window manager** — [`drivers/video/wm.c`](drivers/video/wm.c) / [`include/os/wm.h`](include/os/wm.h): the same 8-bpp surface,
   composited into a window on the running desktop instead of taking the screen.
   See below.
 
@@ -654,8 +654,8 @@ a machine with no desktop (`calc -f` forces it).
   [`lib/qsort.c`](lib/qsort.c) / [`lib/qsort_r.c`](lib/qsort_r.c), [`lib/rand.c`](lib/rand.c),
   [`arch/x86/lib/arith64.c`](arch/x86/lib/arith64.c) (64-bit soft arithmetic),
   [`lib/hash_string.c`](lib/hash_string.c)
-* Data structures: [`include/linux/list.h`](include/linux/list.h), [`include/linux/rbtree.h`](include/linux/rbtree.h),
-  [`include/linux/hashtable.h`](include/linux/hashtable.h), [`include/linux/queue.h`](include/linux/queue.h), [`include/linux/stack.h`](include/linux/stack.h)
+* Data structures: [`include/os/list.h`](include/os/list.h), [`include/os/rbtree.h`](include/os/rbtree.h),
+  [`include/os/hashtable.h`](include/os/hashtable.h), [`include/os/queue.h`](include/os/queue.h), [`include/os/stack.h`](include/os/stack.h)
 
 ### Userspace
 * Minimal C library in [`usr/lib/`](usr/lib) (`stdio`, `stdlib`, `string`, `unistd`,
@@ -664,7 +664,7 @@ a machine with no desktop (`calc -f` forces it).
   include them directly. Programs are built position-dependent
   (`-fno-pic -fno-pie`): the `int 0x72` ABI passes the first argument in
   `%ebx`, which PIC code reserves for the GOT. `memcpy` and `ptrdiff_t`
-  (in [`include/linux/types.h`](include/linux/types.h)) were made to actually match the
+  (in [`include/os/types.h`](include/os/types.h)) were made to actually match the
   standard signature/width GCC assumes (returns `dest`; `__PTRDIFF_TYPE__`)
   once libstdc++ headers started exposing the mismatch — harmless for the
   existing C code (every call site already discarded the old `void` return).
@@ -699,7 +699,7 @@ a machine with no desktop (`calc -f` forces it).
   [`apps/hello-pthread`](apps/hello-pthread), 36-37 back
   [`apps/hello-qt-widgets`](apps/hello-qt-widgets) and 38 back
   [`apps/hello-tls`](apps/hello-tls). 39-43 are the **window manager**
-  ([`include/linux/wm.h`](include/linux/wm.h)): `wm_open`/`wm_close`/`wm_blit`/`wm_palette`/`wm_event`, a
+  ([`include/os/wm.h`](include/os/wm.h)): `wm_open`/`wm_close`/`wm_blit`/`wm_palette`/`wm_event`, a
   window on the desktop instead of the whole screen, which is what
   [`apps/calc`](apps/calc) and [`apps/clock`](apps/clock) ask for first and
   22-27 / 36 what they fall back to. 44 is `spawn_bg` — `#21` waits for the
@@ -975,7 +975,7 @@ cc2 test.c -o t ; t                    # -> "test: 37 checks OK"
   constant global initializers. Not supported (diagnosed, not mis-compiled):
   `float`/`double`, 64-bit `long long` (folded to 32-bit), by-value struct
   args/returns, the preprocessor. See [`apps/cc/NOTES.md`](apps/cc/NOTES.md).
-* Cross-develop on Linux with `make -C apps/cc native` (`./cc-native`); it
+* Cross-develop on os with `make -C apps/cc native` (`./cc-native`); it
   emits byte-identical output to the on-OS `cc` for any input.
 
 ### Lua
@@ -1155,7 +1155,7 @@ had no table entry for the usages — the whole story on a machine with no PS/2
 controller, like the MacBook Air — and over a serial console the terminal's
 `ESC [ A` arrived as three keystrokes, which put `[A` in the line. Each path
 now decodes a cursor key to the one control character the readline-shaped
-editor was already written around (Up *is* `^P` to it; [`keyboard.h`](include/linux/keyboard.h)
+editor was already written around (Up *is* `^P` to it; [`keyboard.h`](include/os/keyboard.h)
 says why one byte rather than an escape sequence), and
 [`drivers/tty/serial/uart.c`](drivers/tty/serial/uart.c) reassembles a terminal's sequences into the same thing. A
 consequence worth knowing at the serial console: a lone `ESC` can no longer
@@ -1224,7 +1224,7 @@ floppy driver's read path can wedge on a cold motor, so it is not the default.)
 #### `coreutils` — a busybox-style toolbox ([`kernel/debug/coreutils.c`](kernel/debug/coreutils.c))
 
 `console_exec()` tries the built-ins above first, then hands anything else to a
-small toolbox of coreutils / util-linux commands. They are reachable the same
+small toolbox of coreutils / util-os commands. They are reachable the same
 three ways as everything else: the kernel console, `zsh` (via the `run`
 syscall), and an SSH channel. Filters take a **file argument** — there is no
 stdin, no pipe and no redirection — and, because the kernel heap is only
@@ -1249,9 +1249,9 @@ just run — the console has no `$?`.
 
 ## Layout
 
-The tree follows the Linux kernel's. Each subsystem has a directory; the headers of the
-generic ones sit in `include/linux`, the x86 ones in `arch/x86/include/asm`
-(`#include <linux/sched.h>`, `#include <asm/io.h>`, `#include <crypto/sha2.h>`).
+The tree follows the os kernel's. Each subsystem has a directory; the headers of the
+generic ones sit in `include/os`, the x86 ones in `arch/x86/include/asm`
+(`#include <os/sched.h>`, `#include <asm/io.h>`, `#include <crypto/sha2.h>`).
 
 ```
 arch/x86/boot/         multiboot entry (boot.S), Multiboot 1/2 info parsing, GRUB menu (grub/grub.cfg)
@@ -1279,7 +1279,7 @@ drivers/usb/           core/ (usb.c, hubs) and host/ (UHCI, EHCI, xHCI)
 drivers/video/         VGA/Bochs, framebuffer, BMP loader, and the desktop: microui front end
                        (graphics.c), renderer, window manager; mouse.bmp is the cursor
 fs/                    VFS, ELF loader, fat/ (FAT12/16/32), nfs/ (NFSv4.1 client)
-include/linux/         generic kernel headers
+include/os/         generic kernel headers
 include/crypto/        headers of crypto/
 init/                  main.c: kernel start-up
 kernel/                scheduler, processes, threads, system calls, panic; locking/ (spinlock),
@@ -1458,7 +1458,7 @@ The NVMe driver ([`drivers/nvme/nvme.c`](drivers/nvme/nvme.c)) is deliberately m
 controller, sets up a page-aligned admin queue pair in identity-mapped `.bss`,
 `IDENTIFY`s the controller and the active namespace list, creates one I/O
 queue pair (interrupts off — every completion is polled), and serves
-512-byte sector reads/writes through the same [`device_t`](include/linux/device.h) block
+512-byte sector reads/writes through the same [`device_t`](include/os/device.h) block
 interface AHCI and IDE use. A 64-bit BAR a UEFI firmware parked above 4 GiB is
 re-homed into the low PCI hole, same as [`drivers/usb/host/xhci.c`](drivers/usb/host/xhci.c). A namespace with a
 non-512-byte LBA format is detected and left unmounted rather than
@@ -1600,7 +1600,7 @@ nothing comes out of the speaker.
   and it powers up off. For the CS4208 that is GPIO0; the earlier CS4206/4207
   parts use GPIO1 for the headphone amp and GPIO3 for the speaker. Nothing in
   the HD Audio specification says which — the numbers come from the per-codec
-  tables in Linux's `patch_cirrus.c`.
+  tables in os's `patch_cirrus.c`.
 
 Boot with `hdadebug` on the kernel command line to log every output pin's
 default configuration and the path that was chosen. MOD playback starts muted
@@ -1611,7 +1611,7 @@ not have), so unmute it from the console with `sound on`.
 companion on this machine, so the topcase is reachable only through xHCI. It
 enumerates as a single composite device (`05ac:0290`, "Apple Internal Keyboard /
 Trackpad"): interface 0 is a HID boot keyboard, while the trackpad advertises
-itself as a HID *mouse* — the same thing Linux matches `bcm5974` on — and is
+itself as a HID *mouse* — the same thing os matches `bcm5974` on — and is
 then driven in its native TYPE3 multi-touch format ([`drivers/input/mouse/bcm5974.c`](drivers/input/mouse/bcm5974.c))
 rather than as a boot mouse. Reaching that meant fixing most of the xHCI path,
 and every one of these was invisible under QEMU:

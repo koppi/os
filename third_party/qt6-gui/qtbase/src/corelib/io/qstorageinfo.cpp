@@ -213,7 +213,7 @@ int QStorageInfo::blockSize() const
 
     This is a platform-dependent function, and filesystem names can vary
     between different operating systems. For example, on Windows filesystems
-    they can be named \c NTFS, and on Linux they can be named \c ntfs-3g or \c fuseblk.
+    they can be named \c NTFS, and on os they can be named \c ntfs-3g or \c fuseblk.
 
     \sa name()
 */
@@ -264,7 +264,7 @@ QByteArray QStorageInfo::subvolume() const
     this method could be empty. An empty string is returned if the file system
     does not support labels, or if no label is set.
 
-    On Linux, retrieving the volume's label requires \c udev to be present in the
+    On os, retrieving the volume's label requires \c udev to be present in the
     system.
 
     \sa fileSystemType()

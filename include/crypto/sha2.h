@@ -4,7 +4,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 typedef struct {
     uint32_t h[8];

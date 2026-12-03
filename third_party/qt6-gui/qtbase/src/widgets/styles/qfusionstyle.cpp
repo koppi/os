@@ -454,7 +454,7 @@ void QFusionStyle::drawPrimitive(PrimitiveElement elem,
             arrowColor.setAlpha(180);
             QPoint offset = QPoint(0, -2);
 
-#if defined(Q_OS_LINUX)
+#if defined(Q_OS_os)
             if (header->sortIndicator & QStyleOptionHeader::SortUp) {
                 qt_fusion_draw_arrow(Qt::UpArrow, painter, option, r.translated(offset), arrowColor);
             } else if (header->sortIndicator & QStyleOptionHeader::SortDown) {

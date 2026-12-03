@@ -46,7 +46,7 @@
 #include FT_FONT_FORMATS_H
 #endif
 
-#ifdef QT_LINUXBASE
+#ifdef QT_osBASE
 #include FT_ERRORS_H
 #endif
 

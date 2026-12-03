@@ -19,7 +19,7 @@
  * surface can never refer to a palette the kernel no longer has.
  */
 #include <asm/io.h>        /* the shim/ one: declares halt() -- see shim/asm/io.h */
-#include <linux/stdlib.h>  /* the shim/ one too: declares qsort() */
+#include <os/stdlib.h>  /* the shim/ one too: declares qsort() */
 #include <lib/string.h>
 
 #include "mui.h"
@@ -132,7 +132,7 @@ void halt(void) {
  * ------------------------------------------------------------------ */
 
 /**
- * @brief The `qsort` the vendored microui.c calls (see shim/linux/stdlib.h).
+ * @brief The `qsort` the vendored microui.c calls (see shim/os/stdlib.h).
  *
  * Insertion sort, deliberately: the one caller is mu_end(), ordering at most
  * MU_ROOTLIST_SIZE (32) container pointers by z-index once a frame, on a list

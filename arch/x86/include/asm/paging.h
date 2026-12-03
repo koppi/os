@@ -5,8 +5,8 @@
  */
 #pragma once
 
-#include <linux/mm.h>
-#include <linux/types.h>
+#include <os/mm.h>
+#include <os/types.h>
 
 #define PAGE_SIZE           4096  /**< Page size in bytes. */
 

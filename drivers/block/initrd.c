@@ -16,13 +16,13 @@
  * own CR3. The device hooks then just memcpy through a shared 512-byte scratch
  * sector, the same read-then-consume contract as ata.c / floppy.c.
  */
-#include <linux/initrd.h>
+#include <os/initrd.h>
 
-#include <linux/align.h>
-#include <linux/device.h>
-#include <linux/fat.h>
-#include <linux/string.h>
-#include <linux/log.h>
+#include <os/align.h>
+#include <os/device.h>
+#include <os/fat.h>
+#include <os/string.h>
+#include <os/log.h>
 #include <asm/memmap.h>
 
 #include <asm/paging.h>

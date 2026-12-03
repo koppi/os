@@ -37,8 +37,8 @@ usual sense — about 1,100 lines. `bridge/` exists for a different reason.
 ## The branch does not build
 
 The `cpp-migration` branch is a migration in progress, and it does not compile
-for **any** of its own platforms — not macOS, not Linux, not PortMaster. Its
-`make -f Makefile.linux linux` stops on the first file:
+for **any** of its own platforms — not macOS, not os, not PortMaster. Its
+`make -f Makefile.os os` stops on the first file:
 
 ```
 src/app.cpp:2:10: fatal error: corelib_gfx.h: No such file or directory

@@ -14,12 +14,12 @@
  * another CPU's log output land in the middle of it.
  */
 #include <asm/io.h>
-#include <linux/panic.h>
-#include <linux/printf.h>
-#include <linux/proc.h>
-#include <linux/mm.h>
+#include <os/panic.h>
+#include <os/printf.h>
+#include <os/proc.h>
+#include <os/mm.h>
 #include <asm/paging.h>
-#include <linux/video.h>
+#include <os/video.h>
 #include <asm/percpu.h>
 
 /** @brief Kernel-mode fault: route the register dump to the framebuffer too. */

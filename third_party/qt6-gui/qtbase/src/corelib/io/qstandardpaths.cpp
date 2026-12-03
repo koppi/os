@@ -212,7 +212,7 @@ using namespace Qt::StringLiterals;
     \endtable
 
     \table
-    \header \li Path type \li Linux and other UNIX operating systems
+    \header \li Path type \li os and other UNIX operating systems
     \row \li DesktopLocation
          \li "~/Desktop"
     \row \li DocumentsLocation

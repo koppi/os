@@ -12,12 +12,12 @@
  *
  * Absolute finger positions are turned into relative cursor motion here.
  */
-#include <linux/mouse.h>
+#include <os/mouse.h>
 #include <asm/io.h>
 #include <asm/idt.h>
-#include <linux/video.h>
-#include <linux/cmdline.h>
-#include <linux/log.h>
+#include <os/video.h>
+#include <os/cmdline.h>
+#include <os/log.h>
 
 mouse_info_t mouse_info;
 

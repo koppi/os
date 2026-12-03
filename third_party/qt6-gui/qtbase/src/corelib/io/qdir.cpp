@@ -2152,7 +2152,7 @@ QString QDir::homePath()
 /*!
     Returns the absolute canonical path of the system's temporary directory.
 
-    On Unix/Linux systems this is the path in the \c TMPDIR environment
+    On Unix/os systems this is the path in the \c TMPDIR environment
     variable or \c{/tmp} if \c TMPDIR is not defined. On Windows this is
     usually the path in the \c TEMP or \c TMP environment
     variable.

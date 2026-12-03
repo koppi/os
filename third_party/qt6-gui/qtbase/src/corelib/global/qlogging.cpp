@@ -82,7 +82,7 @@ extern char *__progname;
 #endif // QLOGGING_USE_EXECINFO_BACKTRACE
 
 #ifndef QT_BOOTSTRAPPED
-#if defined(Q_OS_LINUX) && (defined(__GLIBC__) || __has_include(<sys/syscall.h>))
+#if defined(Q_OS_os) && (defined(__GLIBC__) || __has_include(<sys/syscall.h>))
 #  include <sys/syscall.h>
 
 # if defined(Q_OS_ANDROID) && !defined(SYS_gettid)
@@ -92,7 +92,7 @@ extern char *__progname;
 static long qt_gettid()
 {
     // no error handling
-    // this syscall has existed since Linux 2.4.11 and cannot fail
+    // this syscall has existed since os 2.4.11 and cannot fail
     return syscall(SYS_gettid);
 }
 #elif defined(Q_OS_DARWIN)
@@ -1680,7 +1680,7 @@ static QString formatLogMessage(QtMsgType type, const QMessageLogContext &contex
                 message.append(QString::asprintf("%6d.%03d", uint(ms / 1000), uint(ms % 1000)));
             } else if (timeFormat == "boot"_L1) {
                 // just print the milliseconds since the elapsed timer reference
-                // like the Linux kernel does
+                // like the os kernel does
                 qint64 ms = QDeadlineTimer::current().deadline();
                 message.append(QString::asprintf("%6d.%03d", uint(ms / 1000), uint(ms % 1000)));
 #if QT_CONFIG(datestring)

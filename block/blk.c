@@ -16,12 +16,12 @@
  * small groups of sectors, because the lock holds off preemption and interrupts on
  * this CPU, and 256 sectors of PIO is long enough to be noticed on the desktop.
  */
-#include <linux/blk.h>
-#include <linux/device.h>
-#include <linux/vfs.h>
-#include <linux/mm.h>
-#include <linux/printf.h>
-#include <linux/string.h>
+#include <os/blk.h>
+#include <os/device.h>
+#include <os/vfs.h>
+#include <os/mm.h>
+#include <os/printf.h>
+#include <os/string.h>
 
 int blk_defer_flush = 0;
 

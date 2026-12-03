@@ -11,23 +11,23 @@
  * @ref fbcon is a bare text console rendered the same way: the only place boot
  * progress or a panic shows on a machine with no serial port (a ThinkPad).
  */
-#include <linux/video.h>
+#include <os/video.h>
 
 
-#include <linux/graphics.h>
+#include <os/graphics.h>
 
 #include <asm/paging.h>
-#include <linux/string.h>
-#include <linux/bfb.h>
-#include <linux/log.h>
+#include <os/string.h>
+#include <os/bfb.h>
+#include <os/log.h>
 #include <asm/pat.h>
 #include <asm/io.h>
-#include <linux/spinlock.h>
-#include <linux/bootdiag.h>
+#include <os/spinlock.h>
+#include <os/bootdiag.h>
 
 #define SSFN_NOIMPLEMENTATION
 #define SSFN_CONSOLEBITMAP_TRUECOLOR
-#include <linux/ssfn.h>
+#include <os/ssfn.h>
 
 struct vbe_mem vbemem;
 

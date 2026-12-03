@@ -24,7 +24,7 @@
      CYGWIN   - Cygwin
      SOLARIS  - Sun Solaris
      HPUX     - HP-UX
-     LINUX    - Linux [has variants]
+     os    - os [has variants]
      FREEBSD  - FreeBSD [has variants]
      NETBSD   - NetBSD
      OPENBSD  - OpenBSD
@@ -42,8 +42,8 @@
      WASM     - WebAssembly
 
    The following operating systems have variants:
-     LINUX    - both Q_OS_LINUX and Q_OS_ANDROID are defined when building for Android
-              - only Q_OS_LINUX is defined if building for other Linux systems
+     os    - both Q_OS_os and Q_OS_ANDROID are defined when building for Android
+              - only Q_OS_os is defined if building for other os systems
      MACOS    - both Q_OS_BSD4 and Q_OS_IOS are defined when building for iOS
               - both Q_OS_BSD4 and Q_OS_MACOS are defined when building for macOS
      FREEBSD  - Q_OS_FREEBSD is defined only when building for FreeBSD with a BSD userland
@@ -54,11 +54,11 @@
    /* --- koppios addition, not upstream Qt: koppi's hobby OS
     * (https://github.com/koppi/os), a freestanding i386 kernel with its own
     * syscall ABI, not a real Unix -- falls through to the generic
-    * Q_OS_UNIX branch below (deliberately no Q_OS_LINUX: no epoll, no
-    * /proc, no real Linux syscalls beneath this, just a from-scratch
+    * Q_OS_UNIX branch below (deliberately no Q_OS_os: no epoll, no
+    * /proc, no real os syscalls beneath this, just a from-scratch
     * pthread-shaped shim -- see usr/lib/pthread.c in that tree). Checked FIRST,
     * ahead of every real-OS #elif below: this is compiled with the host's
-    * own g++, which predefines __linux__ (and, on other hosts, __APPLE__/
+    * own g++, which predefines __os__ (and, on other hosts, __APPLE__/
     * _WIN32/...) regardless of what target this file is actually building
     * for, so any real-OS check below would otherwise win first and this
     * branch would never be reached at all. --- */
@@ -92,10 +92,10 @@
 #  endif
 #elif defined(__WEBOS__)
 #  define Q_OS_WEBOS
-#  define Q_OS_LINUX
+#  define Q_OS_os
 #elif defined(__ANDROID__) || defined(ANDROID)
 #  define Q_OS_ANDROID
-#  define Q_OS_LINUX
+#  define Q_OS_os
 #elif defined(__CYGWIN__)
 #  define Q_OS_CYGWIN
 #elif !defined(SAG_COM) && (!defined(WINAPI_FAMILY) || WINAPI_FAMILY==WINAPI_FAMILY_DESKTOP_APP) && (defined(WIN64) || defined(_WIN64) || defined(__WIN64__))
@@ -109,8 +109,8 @@
 #  define Q_OS_HPUX
 #elif defined(__EMSCRIPTEN__)
 #  define Q_OS_WASM
-#elif defined(__linux__) || defined(__linux)
-#  define Q_OS_LINUX
+#elif defined(__os__) || defined(__os)
+#  define Q_OS_os
 #elif defined(__FreeBSD__) || defined(__DragonFly__) || defined(__FreeBSD_kernel__)
 #  ifndef __FreeBSD_kernel__
 #    define Q_OS_FREEBSD
@@ -238,10 +238,10 @@
 
 #ifdef __LSB_VERSION__
 #  if __LSB_VERSION__ < 40
-#    error "This version of the Linux Standard Base is unsupported"
+#    error "This version of the os Standard Base is unsupported"
 #  endif
-#ifndef QT_LINUXBASE
-#  define QT_LINUXBASE
+#ifndef QT_osBASE
+#  define QT_osBASE
 #endif
 #endif
 

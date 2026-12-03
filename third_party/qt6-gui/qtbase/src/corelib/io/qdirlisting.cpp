@@ -80,8 +80,8 @@
         nor symbolic links.
         \list
             \li On Unix, an example of a special file system entry is a FIFO, socket,
-                character device, or block device. For more details on Linux, see the
-                \l{https://www.man7.org/linux/man-pages/man2/mknod.2.html}{mknod manual page}.
+                character device, or block device. For more details on os, see the
+                \l{https://www.man7.org/os/man-pages/man2/mknod.2.html}{mknod manual page}.
             \li On Windows (for historical reasons) \c .lnk files are considered special
                 file system entries.
         \endlist

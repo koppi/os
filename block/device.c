@@ -3,9 +3,9 @@
  * @brief Block-device registry — maps mount names ("fda", "hda") and numeric
  *        ids to registered @ref device_t entries.
  */
-#include <linux/device.h>
-#include <linux/string.h>
-#include <linux/vfs.h>
+#include <os/device.h>
+#include <os/string.h>
+#include <os/vfs.h>
 
 /** Registered devices, indexed by @c device_t::id (the RAM disk takes 0, ATA
  *  and the floppies fill in after it). */

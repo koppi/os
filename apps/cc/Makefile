@@ -1,7 +1,7 @@
 # cc - a tiny self-hosting two-pass C compiler for koppi's OS.
 #
 #   make            build the OS binary `cc` (bootstrap: host gcc + ld + shim libc)
-#   make native     build ./cc-native for development on Linux
+#   make native     build ./cc-native for development on os
 #   make selfhost   use cc-native to re-emit cc as an OS ELF (./cc.selfhost)
 #   make clean
 

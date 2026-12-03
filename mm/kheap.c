@@ -5,11 +5,11 @@
  *        main.c). It used to be squeezed between the page-table window and the
  *        4 MiB line, which starved as the kernel image grew.
  */
-#include <linux/kheap.h>
-#include <linux/mm.h>
+#include <os/kheap.h>
+#include <os/mm.h>
 
-#include <linux/printf.h>
-#include <linux/spinlock.h>
+#include <os/printf.h>
+#include <os/spinlock.h>
 
 heap_info_t heap_info;
 

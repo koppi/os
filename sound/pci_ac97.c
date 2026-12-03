@@ -3,12 +3,12 @@
  * @brief Minimal AC'97 audio driver: locates the codec on PCI, sets up a
  *        buffer-descriptor list and plays PCM buffers via bus-master DMA.
  */
-#include <linux/pci.h>
-#include <linux/log.h>
+#include <os/pci.h>
+#include <os/log.h>
 #include <asm/io.h>
 
 
-#include <linux/kheap.h>
+#include <os/kheap.h>
 
 #include <asm/idt.h>
 

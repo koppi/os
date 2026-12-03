@@ -22,13 +22,13 @@
 #include "private/qfile_p.h"
 #include "qtemporaryfile.h"
 
-#if defined(Q_OS_LINUX) && QT_CONFIG(linkat)
+#if defined(Q_OS_os) && QT_CONFIG(linkat)
 #  include <fcntl.h>
 #  ifdef O_TMPFILE
 // some early libc support had the wrong values for O_TMPFILE
 // (see https://bugzilla.gnome.org/show_bug.cgi?id=769453#c18)
 #    if (O_TMPFILE & O_DIRECTORY) == O_DIRECTORY
-#      define LINUX_UNNAMED_TMPFILE
+#      define os_UNNAMED_TMPFILE
 #    endif
 #  endif
 #endif

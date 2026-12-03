@@ -7,7 +7,7 @@
  * endpoint 0x83 rather than HID reports, even though the interface advertises
  * itself as a HID mouse — which is what xhci.c matches on to route it here.
  *
- * TYPE3 needs no "wellspring mode" mode-switch control transfer (Linux's
+ * TYPE3 needs no "wellspring mode" mode-switch control transfer (os's
  * bcm5974_wellspring_mode() returns early for it); it comes up in multi-touch
  * already. It can arrive in HID boot protocol, though, because Apple's firmware
  * uses the topcase for its own boot-time input, so xhci.c asks for the report
@@ -26,11 +26,11 @@
  *   origin, abs_x, abs_y, rel_x, rel_y, tool_major, tool_minor,
  *   orientation, touch_major, touch_minor, unused[2], pressure, multi
  */
-#include <linux/bcm5974.h>
-#include <linux/mouse.h>
-#include <linux/log.h>
-#include <linux/string.h>
-#include <linux/usb.h>
+#include <os/bcm5974.h>
+#include <os/mouse.h>
+#include <os/log.h>
+#include <os/string.h>
+#include <os/usb.h>
 
 /* BCM5974 Wellspring 8 (MacBookAir6,2) TYPE3 constants */
 #define BCM5974_TYPE3_HEADER    38      /* 19 * 2 bytes */

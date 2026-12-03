@@ -2,17 +2,17 @@
  * @file thread.c
  * @brief Threads within a process: allocation, `fork` and `exit`.
  */
-#include <linux/proc.h>
-#include <linux/thread.h>
+#include <os/proc.h>
+#include <os/thread.h>
 #include <asm/io.h>
-#include <linux/sched.h>
-#include <linux/string.h>
-#include <linux/kheap.h>
-#include <linux/pit.h>
-#include <linux/printf.h>
+#include <os/sched.h>
+#include <os/string.h>
+#include <os/kheap.h>
+#include <os/pit.h>
+#include <os/printf.h>
 #include <asm/fpu.h>
 
-#include <linux/spinlock.h>
+#include <os/spinlock.h>
 #include <asm/gdt.h>
 
 /** Next thread id to hand out (1 is the console's main thread). */

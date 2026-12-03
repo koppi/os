@@ -22,10 +22,10 @@ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  * Vendored from Michael J Welsh's container library.
  */
 
-#include <linux/assert.h>
+#include <os/assert.h>
 
 
-#include <linux/stack.h>
+#include <os/stack.h>
 
 void stack_init(Stack *stack) {
     assert(stack);

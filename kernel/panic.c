@@ -3,8 +3,8 @@
  * @brief Unrecoverable-error handler.
  */
 #include <asm/io.h>
-#include <linux/printf.h>
-#include <linux/video.h>
+#include <os/printf.h>
+#include <os/video.h>
 
 /** @brief Stop every other CPU (implemented in smp.c). Safe before SMP is up. */
 void smp_halt_others(void);

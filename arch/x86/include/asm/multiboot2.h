@@ -43,7 +43,7 @@
 
 #ifndef __ASSEMBLER__
 
-#include <linux/types.h>
+#include <os/types.h>
 #include <asm/memmap.h>
 
 /** Multiboot2 32-bit address. */

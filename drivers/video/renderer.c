@@ -24,9 +24,9 @@
  * which is what lets a userspace program be a window on this desktop rather
  * than a program that has taken the screen away from it. See wm.c.
  */
-#include <linux/renderer.h>
+#include <os/renderer.h>
 
-#include <linux/video.h>
+#include <os/video.h>
 
 /**
  * The clip rectangle. Starts effectively unbounded, which is what microui

@@ -1,5 +1,5 @@
 /*
- * sys_native.c - host (Linux/glibc) implementation of the six primitives
+ * sys_native.c - host (os/glibc) implementation of the six primitives
  * cc.c needs.  Used only to build ./cc-native for fast development iteration.
  * The OS build uses prelude.c (self-compiled) or io_os.c instead.
  */

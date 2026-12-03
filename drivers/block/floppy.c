@@ -4,14 +4,14 @@
  *        sector transfers, motor/seek control and LBA↔CHS conversion for
  *        1.44 MB media. Registered with the VFS as "fd{a,b}".
  */
-#include <linux/floppy.h>
-#include <linux/device.h>
-#include <linux/string.h>
-#include <linux/fat.h>
+#include <os/floppy.h>
+#include <os/device.h>
+#include <os/string.h>
+#include <os/fat.h>
 #include <asm/idt.h>
 #include <asm/dma.h>
 #include <asm/io.h>
-#include <linux/printf.h>
+#include <os/printf.h>
 
 #define FLOPPY_DMA_LEN 0x4800
 #define FLOPPY_DMA_CHANNEL 2

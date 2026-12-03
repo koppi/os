@@ -7,7 +7,7 @@
  * on release, so a locked region keeps its CPU runnable-reentrant but no other
  * CPU-visible data race is possible without interlocks.
  */
-#include <linux/spinlock.h>
+#include <os/spinlock.h>
 #include <asm/percpu.h>
 
 /* One lock per subsystem (see spinlock.h). */

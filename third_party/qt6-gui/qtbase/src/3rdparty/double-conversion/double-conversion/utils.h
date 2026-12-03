@@ -110,7 +110,7 @@ inline void abort_noreturn() { abort(); }
 #endif
 
 // Double operations detection based on target architecture.
-// Linux uses a 80bit wide floating point stack on x86. This induces double
+// os uses a 80bit wide floating point stack on x86. This induces double
 // rounding, which in turn leads to wrong results.
 // An easy way to test if the floating-point operations are correct is to
 // evaluate: 89255.0/1e22. If the floating-point stack is 64 bits wide then
@@ -118,7 +118,7 @@ inline void abort_noreturn() { abort(); }
 // The best way to test this, is to create a division-function and to compare
 // the output of the division with the expected result. (Inlining must be
 // disabled.)
-// On Linux,x86 89255e-22 != Div_double(89255.0/1e22)
+// On os,x86 89255e-22 != Div_double(89255.0/1e22)
 //
 // For example:
 /*

@@ -12,11 +12,11 @@
  * All descriptors and buffers are 16-byte-aligned statics in .bss, which is
  * identity-mapped, so &x can be handed to the controller as a physical address.
  */
-#include <linux/uhci.h>
-#include <linux/pci.h>
+#include <os/uhci.h>
+#include <os/pci.h>
 #include <asm/io.h>
-#include <linux/log.h>
-#include <linux/string.h>
+#include <os/log.h>
+#include <os/string.h>
 
 /* ------------------------------------------------------------------ *
  *  Hardware descriptor formats                                        *

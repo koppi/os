@@ -7,7 +7,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /** One 8-byte GDT entry (see the Intel SDM segment-descriptor layout). */
 struct gdt_info {

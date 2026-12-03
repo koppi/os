@@ -14,20 +14,20 @@
  * needs. The register block (BAR0) is mapped 1:1 cache-disabled and shared into
  * every address space, matching ahci.c / xhci.c.
  */
-#include <linux/ehci.h>
+#include <os/ehci.h>
 
-#include <linux/pci.h>
-#include <linux/usb.h>
-#include <linux/usb_hid.h>
-#include <linux/gamepad.h>
-#include <linux/keyboard.h>
+#include <os/pci.h>
+#include <os/usb.h>
+#include <os/usb_hid.h>
+#include <os/gamepad.h>
+#include <os/keyboard.h>
 
-#include <linux/mm.h>
+#include <os/mm.h>
 #include <asm/paging.h>
-#include <linux/pit.h>
-#include <linux/cmdline.h>
-#include <linux/string.h>
-#include <linux/log.h>
+#include <os/pit.h>
+#include <os/cmdline.h>
+#include <os/string.h>
+#include <os/log.h>
 
 /* ------------------------------------------------------------------ *
  *  Capability / operational registers                                 *

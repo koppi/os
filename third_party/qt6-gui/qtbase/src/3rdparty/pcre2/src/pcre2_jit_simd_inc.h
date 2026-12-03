@@ -1839,8 +1839,8 @@ if (common->match_end_ptr != 0)
 
 #if (defined SLJIT_CONFIG_LOONGARCH_64 && SLJIT_CONFIG_LOONGARCH_64)
 
-#ifdef __linux__
-/* Using getauxval(AT_HWCAP) under Linux for detecting whether LSX is available */
+#ifdef __os__
+/* Using getauxval(AT_HWCAP) under os for detecting whether LSX is available */
 #include <sys/auxv.h>
 #define LOONGARCH_HWCAP_LSX  (1 << 4)
 #define HAS_LSX_SUPPORT ((getauxval(AT_HWCAP) & LOONGARCH_HWCAP_LSX) != 0)

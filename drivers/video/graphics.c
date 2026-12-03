@@ -3,25 +3,25 @@
  * @brief The microui desktop: mouse/keyboard input feeding, the log window and
  *        cursor blit, run once per frame by the "draw_thread" kernel process.
  */
-#include <linux/graphics.h>
+#include <os/graphics.h>
 
-#include <linux/video.h>
-#include <linux/mouse.h>
-#include <linux/kheap.h>
-#include <linux/rtc.h>
+#include <os/video.h>
+#include <os/mouse.h>
+#include <os/kheap.h>
+#include <os/rtc.h>
 
 
-#include <linux/microui.h>
-#include <linux/renderer.h>
-#include <linux/printf.h>
-#include <linux/string.h>
-#include <linux/keyboard.h>
+#include <os/microui.h>
+#include <os/renderer.h>
+#include <os/printf.h>
+#include <os/string.h>
+#include <os/keyboard.h>
 
-#include <linux/commands.h>
-#include <linux/bmp.h>
-#include <linux/sb16.h>
-#include <linux/rand.h>
-#include <linux/wm.h>
+#include <os/commands.h>
+#include <os/bmp.h>
+#include <os/sb16.h>
+#include <os/rand.h>
+#include <os/wm.h>
 
 short mouse_icon[] =  {
         1,0,0,0,0,0,0,0,0,0,0,

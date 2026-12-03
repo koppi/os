@@ -19,7 +19,7 @@
 
 #ifndef __ASSEMBLER__
 
-#include <linux/types.h>
+#include <os/types.h>
 
 typedef struct multiboot_info {
 	uint32_t flags;

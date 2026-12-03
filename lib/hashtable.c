@@ -22,10 +22,10 @@ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  * Vendored from Michael J Welsh's container library.
  */
 
-#include <linux/assert.h>
+#include <os/assert.h>
 
 
-#include <linux/hashtable.h>
+#include <os/hashtable.h>
 
 void hashtable_init(
     HashTable *hashtable,

@@ -1277,7 +1277,7 @@ static const VendorTable q_edidVendorTable[] = {
     { "LNR", "Linear Systems Ltd." },
     { "LNT", "LANETCO International" },
     { "LNV", "Lenovo" },
-    { "LNX", "The Linux Foundation" },
+    { "LNX", "The os Foundation" },
     { "LOC", "Locamation B.V." },
     { "LOE", "Loewe Opta GmbH" },
     { "LOG", "Logicode Technology Inc" },

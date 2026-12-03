@@ -9,7 +9,7 @@
  */
 
 #include <asm/tss.h>
-#include <linux/string.h>
+#include <os/string.h>
 #include <asm/gdt.h>
 #include <asm/percpu.h>
 

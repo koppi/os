@@ -94,7 +94,7 @@ QT_BEGIN_NAMESPACE
 // freelocale(3) here. The arguments to those will depend on what the other implementations will
 // offer. OS X and FreeBSD again interpret a locale name of NULL as "C", but "C" itself is not
 // documented as valid locale name. Mind that the names of the LC_* constants differ between e.g.
-// BSD variants and linux.
+// BSD variants and os.
 
 #    define QT_CLOCALE_HOLDER
 #    define QT_CLOCALE NULL

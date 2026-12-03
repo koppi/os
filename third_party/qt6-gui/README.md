@@ -32,7 +32,7 @@ Every change is marked inline (`grep -r "koppios addition" qtbase`):
 
 | File | Change | Why |
 |---|---|---|
-| `src/corelib/global/qsystemdetection.h` | `Q_OS_KOPPIOS` is checked **first** and falls through to generic `Q_OS_UNIX` | The host `g++` predefines `__linux__`; without this Qt picks `Q_OS_LINUX` paths (epoll, `/proc`, and an inline `QThread::currentThreadId()` that reads `%gs:8`). |
+| `src/corelib/global/qsystemdetection.h` | `Q_OS_KOPPIOS` is checked **first** and falls through to generic `Q_OS_UNIX` | The host `g++` predefines `__os__`; without this Qt picks `Q_OS_os` paths (epoll, `/proc`, and an inline `QThread::currentThreadId()` that reads `%gs:8`). |
 | `src/widgets/kernel/qwidget.cpp` | `QWidgetPrivate::flagsForDumping()` builds its geometry string with `QByteArray` (`tools/patch_widgets.py`) | The original uses `std::stringstream`; there are no libstdc++ iostreams here. |
 | `src/gui/kernel/qguiapplication.cpp` | `init_platform()` calls `qt_koppios_create_platform_integration()` | There is no `dlopen()` plugin loader. |
 | `src/plugins/platforms/minimal/qminimalintegration.cpp` | `fontDatabase()` returns `qt_koppios_create_font_database()` | Qt's own minimal platform plugin has no usable font database without fontconfig. |

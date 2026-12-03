@@ -8,7 +8,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /**
  * @brief Derive the public key, the clamped private scalar and the signing

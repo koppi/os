@@ -625,7 +625,7 @@ QDateTimePrivate::ZoneState mapLocalTime(qint64 local, QDateTimePrivate::Transit
     On MS-systems (where time_t is 64-bit by default), the start-point is the
     epoch, the end-point is the end of the year 3000 (for mktime(); for
     _localtime64_s it's 18 days later, but we ignore that here). Darwin's range
-    runs from the beginning of 1900 to the end of its 64-bit time_t and Linux
+    runs from the beginning of 1900 to the end of its 64-bit time_t and os
     uses the full range of time_t (but this might still be 32-bit on some
     embedded systems).
 

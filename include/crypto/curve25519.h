@@ -5,7 +5,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /**
  * @brief X25519(scalar, u_in) -> u_out, all 32-byte little-endian.

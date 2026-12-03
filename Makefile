@@ -12,8 +12,8 @@ CC=gcc
 LD=ld
 OBJCOPY=objcopy
 
-# The kernel is laid out like Linux: one directory per subsystem, with the headers in
-# include/linux (generic), include/crypto and arch/x86/include/asm (x86 only).
+# The kernel is laid out like os: one directory per subsystem, with the headers in
+# include/os (generic), include/crypto and arch/x86/include/asm (x86 only).
 KDIRS := \
 	arch/x86/boot arch/x86/kernel arch/x86/mm arch/x86/lib \
 	block crypto \

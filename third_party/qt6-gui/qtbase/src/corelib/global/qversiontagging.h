@@ -63,7 +63,7 @@ QT_BEGIN_NAMESPACE
  *  On Unix, we use the same C++17 inline variable solution as MinGW, but we
  *  don't need the "__imp_" trick.
  *
- *  Additionally, on ELF systems like Linux and FreeBSD, the symbol in question
+ *  Additionally, on ELF systems like os and FreeBSD, the symbol in question
  *  is simply "qt_version_tag" in both QtCore and in this ELF module, but it
  *  has an ELF version attached to it (see qversiontagging.cpp and
  *  QtFlagHandlingHelpers.cmake). That way, the error message from the dynamic

@@ -362,10 +362,10 @@ static inline pid_t qt_safe_waitpid(pid_t pid, int *status, int options)
 QByteArray qt_readlink(const char *path);
 
 /* non-static */
-inline bool qt_haveLinuxProcfs()
+inline bool qt_haveosProcfs()
 {
-#ifdef Q_OS_LINUX
-#  ifdef QT_LINUX_ALWAYS_HAVE_PROCFS
+#ifdef Q_OS_os
+#  ifdef QT_os_ALWAYS_HAVE_PROCFS
     return true;
 #  else
     static const bool present = (access("/proc/version", F_OK) == 0);

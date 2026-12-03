@@ -633,7 +633,7 @@ static QWindowGeometrySpecification windowGeometrySpecification = Q_WINDOW_GEOME
     \endlist
 
     For more information about the platform-specific arguments available for
-    embedded Linux platforms, see \l{Qt for Embedded Linux}.
+    embedded os platforms, see \l{Qt for Embedded os}.
 
     \sa arguments() QGuiApplication::platformName
 */
@@ -763,7 +763,7 @@ QString QGuiApplication::applicationDisplayName()
 
     The badge will be overlaid on the application's icon in the Dock
     on \macos, the home screen icon on iOS, or the task bar on Windows
-    and Linux.
+    and os.
 
     If the number is outside the range supported by the platform, the
     number will be clamped to the supported range. If the number does
@@ -1223,8 +1223,8 @@ QWindow *QGuiApplication::topLevelAt(const QPoint &pos)
             EGL and  OpenGL ES 2.0 without an actual windowing system (like X11
             or Wayland). For more information, see \l{EGLFS}.
         \li \c ios (also used for tvOS)
-        \li \c linuxfb writes directly to the framebuffer. For more information,
-            see \l{LinuxFB}.
+        \li \c osfb writes directly to the framebuffer. For more information,
+            see \l{osFB}.
         \li \c minimal is provided as an examples for developers who want to
             write their own platform plugins. However, you can use the plugin to
             run GUI applications in environments without a GUI, such as servers.
@@ -1233,16 +1233,16 @@ QWindow *QGuiApplication::topLevelAt(const QPoint &pos)
         \li \c qnx
         \li \c windows
         \li \c wayland is a platform plugin for the Wayland display server protocol,
-            used on some Linux desktops and embedded systems.
-        \li \c xcb is a plugin for the X11 window system, used on some desktop Linux platforms.
+            used on some os desktops and embedded systems.
+        \li \c xcb is a plugin for the X11 window system, used on some desktop os platforms.
     \endlist
 
     \note Calling this function without a QGuiApplication will return the default
     platform name, if available. The default platform name is not affected by the
     \c{-platform} command line option, or the \c QT_QPA_PLATFORM environment variable.
 
-    For more information about the platform plugins for embedded Linux devices,
-    see \l{Qt for Embedded Linux}.
+    For more information about the platform plugins for embedded os devices,
+    see \l{Qt for Embedded os}.
 */
 
 QString QGuiApplication::platformName()

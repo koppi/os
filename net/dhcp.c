@@ -7,12 +7,12 @@
  * every 50 ms), so no wall clock is needed. One static message buffer — only
  * the `net` thread touches it.
  */
-#include <linux/dhcp.h>
-#include <linux/net.h>
+#include <os/dhcp.h>
+#include <os/net.h>
 
-#include <linux/log.h>
-#include <linux/rand.h>
-#include <linux/string.h>
+#include <os/log.h>
+#include <os/rand.h>
+#include <os/string.h>
 
 #define DHCP_SERVER_PORT 67
 #define DHCP_CLIENT_PORT 68

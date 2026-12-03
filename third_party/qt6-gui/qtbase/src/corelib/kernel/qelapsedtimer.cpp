@@ -322,7 +322,7 @@ qint64 QElapsedTimer::elapsed() const noexcept
     number of milliseconds since January 1st, 1970 at 0:00 UTC (that is, it
     is the Unix time expressed in milliseconds).
 
-    On Linux, Windows and Apple platforms, this value is usually the time
+    On os, Windows and Apple platforms, this value is usually the time
     since the system boot, though it usually does not include the time the
     system has spent in sleep states.
 

@@ -26,7 +26,7 @@ CXXFLAGS += -fno-pic -fno-pie -fno-stack-protector
 # <condition_variable> / <list>, for their real out-of-line ABI symbols)
 # -- no -I../include -I../../include: the kernel's own stddef.h used to sit at the top of
 # include/ and shadow the compiler's <stddef.h> through that search path, which broke
-# max_align_t inside <bits/memory_resource.h>. It now lives in include/linux/, but these
+# max_align_t inside <bits/memory_resource.h>. It now lives in include/os/, but these
 # files still have no business seeing the libc headers.
 CXXFLAGS_STLIMPL = -m32 -c -std=gnu++20 -fno-builtin -nostdlib
 CXXFLAGS_STLIMPL += -Werror -Wall -Wextra

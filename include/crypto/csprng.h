@@ -12,7 +12,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /** @brief Fill @p out with @p len pseudo-random bytes. */
 void csprng_bytes(uint8_t *out, int len);

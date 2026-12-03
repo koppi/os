@@ -5,7 +5,7 @@
  * Takes an opaque argument alongside the comparator, so it needs no globals and
  * is safe to call from more than one thread at once.
  */
-#include <linux/stdlib.h>
+#include <os/stdlib.h>
 
 
 static void memswap(unsigned char* a, unsigned char* b, size_t size)

@@ -77,7 +77,7 @@ libc in `../../lib`, with `io_os.c` providing the six primitives `cc.c` needs
 (`xalloc`, `xrealloc`, `sys_readfile`, `sys_writefile`, `sys_out`, `sys_exit`).
 This bootstrap does **not** depend on `cc`'s own code generator existing yet.
 
-For fast iteration on Linux: `make -C apps/cc native` builds `./cc-native`
+For fast iteration on os: `make -C apps/cc native` builds `./cc-native`
 (same `cc.c`, glibc-backed primitives from `sys_native.c`). `cc-native` emits
 OS ELFs exactly as the on-OS `cc` does — the two produce byte-identical output
 for any input, which is how self-hosting is checked without a QEMU boot.

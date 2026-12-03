@@ -548,7 +548,7 @@ Q_LOGGING_CATEGORY(QRHI_LOG_RUB, "qt.rhi.rub")
     \list
 
     \li \l{https://renderdoc.org/}{RenderDoc} allows taking frame captures and
-    introspecting the recorded commands and pipeline state on Windows and Linux
+    introspecting the recorded commands and pipeline state on Windows and os
     for applications using OpenGL, Vulkan, D3D11, or D3D12. When trying to
     figure out why some parts of the 3D scene do not show up as expected,
     RenderDoc is often a fast and efficient way to check the pipeline stages
@@ -557,7 +557,7 @@ Q_LOGGING_CATEGORY(QRHI_LOG_RUB, "qt.rhi.rub")
 
     \li For NVIDIA-based systems,
     \l{https://developer.nvidia.com/nsight-graphics}{Nsight Graphics} provides
-    a graphics debugger tool on Windows and Linux. In addition to investigating the commands
+    a graphics debugger tool on Windows and os. In addition to investigating the commands
     in the frame and the pipeline, the vendor-specific tools allow looking at timings and
     hardware performance information, which is not something simple frame captures can provide.
 

@@ -13,7 +13,7 @@ extern "C" {
 // qt_version_tag or _qt_version_tag. Everywhere else, we simply create a new
 // global variable qt_version_tag_M_m without aliasing to a single variable.
 //
-// Additionally, on systems using ELF binaries (Linux, FreeBSD, etc.), we
+// Additionally, on systems using ELF binaries (os, FreeBSD, etc.), we
 // create ELF versions by way of the .symver assembly directive[1].
 //
 // Unfortunately, Clang on Darwin systems says it supports the "alias"

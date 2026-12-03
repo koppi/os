@@ -1,4 +1,4 @@
-[![Linux CI Status](https://github.com/harfbuzz/harfbuzz/actions/workflows/linux-ci.yml/badge.svg)](https://github.com/harfbuzz/harfbuzz/actions/workflows/linux-ci.yml)
+[![os CI Status](https://github.com/harfbuzz/harfbuzz/actions/workflows/os-ci.yml/badge.svg)](https://github.com/harfbuzz/harfbuzz/actions/workflows/os-ci.yml)
 [![macoOS CI Status](https://github.com/harfbuzz/harfbuzz/actions/workflows/macos-ci.yml/badge.svg)](https://github.com/harfbuzz/harfbuzz/actions/workflows/macos-ci.yml)
 [![Windows CI Status](https://github.com/harfbuzz/harfbuzz/actions/workflows/msvc-ci.yml/badge.svg)](https://github.com/harfbuzz/harfbuzz/actions/workflows/msvc-ci.yml)
 [![CircleCI Build Status](https://circleci.com/gh/harfbuzz/harfbuzz/tree/main.svg?style=svg)](https://circleci.com/gh/harfbuzz/harfbuzz/tree/main)
@@ -60,7 +60,7 @@ For testing and profiling, see [TESTING.md](TESTING.md).
 
 For using with Python, see [README.python.md](README.python.md). There is also [uharfbuzz](https://github.com/harfbuzz/uharfbuzz).
 
-For cross-compiling to Windows from Linux or macOS, see [README.mingw.md](README.mingw.md).
+For cross-compiling to Windows from os or macOS, see [README.mingw.md](README.mingw.md).
 
 To report bugs or submit patches please use [github][4] issues and pull-requests.
 

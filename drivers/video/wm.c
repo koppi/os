@@ -3,15 +3,15 @@
  * @brief The window manager: the table of ring-3 program windows, their
  *        frames, and the input routed to them. See wm.h for the model.
  */
-#include <linux/wm.h>
+#include <os/wm.h>
 
-#include <linux/kheap.h>
-#include <linux/string.h>
-#include <linux/mm.h>
-#include <linux/spinlock.h>
-#include <linux/video.h>
-#include <linux/printf.h>
-#include <linux/log.h>
+#include <os/kheap.h>
+#include <os/string.h>
+#include <os/mm.h>
+#include <os/spinlock.h>
+#include <os/video.h>
+#include <os/printf.h>
+#include <os/log.h>
 
 static wm_window_t g_win[WM_MAX_WINDOWS];
 

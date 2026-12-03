@@ -3,14 +3,14 @@
  * @brief Per-process userspace heap (first-fit) backing the `malloc`/`free`
  *        system calls; each process gets a 4-page arena.
  */
-#include <linux/heap.h>
-#include <linux/mm.h>
+#include <os/heap.h>
+#include <os/mm.h>
 #include <asm/paging.h>
-#include <linux/sched.h>
-#include <linux/proc.h>
-#include <linux/printf.h>
-#include <linux/string.h>
-#include <linux/spinlock.h>
+#include <os/sched.h>
+#include <os/proc.h>
+#include <os/printf.h>
+#include <os/string.h>
+#include <os/spinlock.h>
 
 /**
  * Round an allocation size up so every block boundary -- and therefore every

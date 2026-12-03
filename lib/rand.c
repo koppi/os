@@ -2,7 +2,7 @@
  * @file rand.c
  * @brief Linear-congruential PRNG state and generators.
  */
-#include <linux/rand.h>
+#include <os/rand.h>
 
 /** LCG state. */
 uint32_t random_seed = 1;

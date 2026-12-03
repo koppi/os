@@ -66,7 +66,7 @@ QAbstractNativeEventFilter::~QAbstractNativeEventFilter()
     the \a message out, i.e. stop it being handled further, return
     true; otherwise return false.
 
-    \b {Linux example}
+    \b {os example}
     \snippet code/src_corelib_kernel_qabstractnativeeventfilter.cpp 0
 
     \b {Windows example}

@@ -14,17 +14,17 @@
  * controller BAR is mapped 1:1, uncacheable, and shared into every address
  * space (the block read/write path runs syscall-side on the caller's CR3).
  */
-#include <linux/nvme.h>
+#include <os/nvme.h>
 
-#include <linux/pci.h>
-#include <linux/device.h>
-#include <linux/fat.h>
+#include <os/pci.h>
+#include <os/device.h>
+#include <os/fat.h>
 
 #include <asm/paging.h>
-#include <linux/pit.h>
-#include <linux/cmdline.h>
-#include <linux/log.h>
-#include <linux/string.h>
+#include <os/pit.h>
+#include <os/cmdline.h>
+#include <os/log.h>
+#include <os/string.h>
 
 /* ------------------------------------------------------------------ *
  *  Controller register block (NVMe 1.4, section 3.1)                  *

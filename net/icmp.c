@@ -3,14 +3,14 @@
  * @brief ICMP echo — replies to inbound pings and a blocking ping client that
  *        runs on the `net` thread.
  */
-#include <linux/icmp.h>
-#include <linux/net.h>
+#include <os/icmp.h>
+#include <os/net.h>
 
 #include <asm/io.h>
-#include <linux/log.h>
-#include <linux/pit.h>
-#include <linux/printf.h>
-#include <linux/string.h>
+#include <os/log.h>
+#include <os/pit.h>
+#include <os/printf.h>
+#include <os/string.h>
 
 #define ICMP_ECHO_REPLY   0
 #define ICMP_ECHO_REQUEST 8

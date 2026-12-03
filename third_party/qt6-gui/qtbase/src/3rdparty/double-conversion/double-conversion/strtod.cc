@@ -196,7 +196,7 @@ static bool DoubleStrtod(Vector<const char> trimmed,
   (void) exponent;
   (void) result;
   // On x86 the floating-point stack can be 64 or 80 bits wide. If it is
-  // 80 bits wide (as is the case on Linux) then double-rounding occurs and the
+  // 80 bits wide (as is the case on os) then double-rounding occurs and the
   // result is not accurate.
   // We know that Windows32 uses 64 bits and is therefore accurate.
   return false;

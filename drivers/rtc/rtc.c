@@ -3,12 +3,12 @@
  * @brief MC146818 RTC / CMOS access: read & write the wall-clock date/time
  *        (handling BCD vs binary and 12/24-hour mode) and derive the weekday.
  */
-#include <linux/rtc.h>
+#include <os/rtc.h>
 
-#include <linux/kheap.h>
+#include <os/kheap.h>
 #include <asm/io.h>
-#include <linux/printf.h>
-#include <linux/spinlock.h>
+#include <os/printf.h>
+#include <os/spinlock.h>
 
 // Global var, store current date and time
 datetime_t current_datetime;

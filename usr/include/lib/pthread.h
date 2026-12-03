@@ -30,7 +30,7 @@
 #ifndef LIB_PTHREAD_H
 #define LIB_PTHREAD_H
 
-#include "../../../include/linux/types.h"
+#include "../../../include/os/types.h"
 
 #ifdef __cplusplus
 extern "C" {

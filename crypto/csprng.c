@@ -5,9 +5,9 @@
 #include <crypto/csprng.h>
 #include <crypto/aes128.h>
 #include <crypto/sha2.h>
-#include <linux/rtc.h>
-#include <linux/pit.h>
-#include <linux/string.h>
+#include <os/rtc.h>
+#include <os/pit.h>
+#include <os/string.h>
 #include <asm/cpu.h>
 
 static aes128_ctx ctx;

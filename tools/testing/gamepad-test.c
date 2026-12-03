@@ -26,7 +26,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <linux/gamepad.h>
+#include <os/gamepad.h>
 
 static int checks, failures;
 

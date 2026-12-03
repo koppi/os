@@ -64,7 +64,7 @@
 
 ## v0.1.0b (January 25, 2026)
 
-- *PLATFORM*: Linux x86_64 package for Linux desktops and Steam Deck
+- *PLATFORM*: os x86_64 package for os desktops and Steam Deck
 - *BREAKING CHANGE*: PIT now sets offset in semitones. New FIN command sets fine pitch offset
 - Vortex Tracker 2 tracks (.vt2) import (by [Pator](https://github.com/paator))
 - Gamepad support for desktop builds

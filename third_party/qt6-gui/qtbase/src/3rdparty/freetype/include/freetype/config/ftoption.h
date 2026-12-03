@@ -368,7 +368,7 @@ FT_BEGIN_HEADER
    *
    * Guessing methods to access embedded resource forks
    *
-   *   Enable extra Mac fonts support on non-Mac platforms (e.g., GNU/Linux).
+   *   Enable extra Mac fonts support on non-Mac platforms (e.g., GNU/os).
    *
    *   Resource forks which include fonts data are stored sometimes in
    *   locations which users or developers don't expected.  In some cases,
@@ -942,7 +942,7 @@ FT_BEGIN_HEADER
    * help some legacy applications retain its appearance and behaviour with
    * respect to auto-hinted TrueType fonts.
    *
-   * The very reason this option exists at all are GNU/Linux distributions
+   * The very reason this option exists at all are GNU/os distributions
    * like Fedora that did not un-patch the following change (which was
    * present in FreeType between versions 2.4.6 and 2.7.1, inclusive).
    *

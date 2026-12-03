@@ -24,17 +24,17 @@
  *   - Amplifier GPIOs. A MacBook's speaker amp hangs off a codec GPIO rather
  *     than the pin's EAPD bit, and powers up off. See @ref apply_codec_quirks.
  */
-#include <linux/hda.h>
+#include <os/hda.h>
 
-#include <linux/pci.h>
+#include <os/pci.h>
 #include <asm/io.h>
-#include <linux/mm.h>
-#include <linux/kheap.h>
+#include <os/mm.h>
+#include <os/kheap.h>
 #include <asm/paging.h>
-#include <linux/pit.h>
-#include <linux/cmdline.h>
-#include <linux/string.h>
-#include <linux/log.h>
+#include <os/pit.h>
+#include <os/cmdline.h>
+#include <os/string.h>
+#include <os/log.h>
 
 /** @brief A short delay: one read of the unused POST port, which costs an ISA
  *         bus cycle. Used as the tick of every poll loop in this file. */
@@ -466,7 +466,7 @@ static int find_output_path(void) {
  * to a codec GPIO, and it comes up off. The codec enumerates and accepts every
  * verb either way, the stream runs, the DMA position advances — and nothing
  * comes out of the speaker. Nothing in the HD Audio spec says which GPIO, so
- * these come from the per-codec tables in Linux's patch_cirrus.c.
+ * these come from the per-codec tables in os's patch_cirrus.c.
  *
  * Sent to the function group, which is where the GPIO block lives.
  */
@@ -905,7 +905,7 @@ void hda_probe(struct pci_device *dev) {
      *   breaks: the stream runs, LPIB advances, and the codec plays stale
      *   memory — silence, or a fragment of the first buffer over and over.
      *
-     * Linux does the same two writes in its Intel init path. */
+     * os does the same two writes in its Intel init path. */
     if (d->vendor == 0x8086) {
         uint32_t tc = pci_cfg_read32(d, 0x44);
         if (tc & 0x07)

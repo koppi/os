@@ -2,41 +2,41 @@
  * @file main.c
  * @brief Kernel entry point and boot-time bring-up sequence.
  */
-#include <linux/ver.h>
-#include <linux/log.h>
-#include <linux/uart.h>
-#include <linux/kconsole.h>
+#include <os/ver.h>
+#include <os/log.h>
+#include <os/uart.h>
+#include <os/kconsole.h>
 #include <asm/multiboot.h>
 #include <asm/multiboot2.h>
 #include <asm/io.h>
-#include <linux/memory.h>
-#include <linux/bfb.h>
-#include <linux/video.h>
-#include <linux/vga.h>
+#include <os/memory.h>
+#include <os/bfb.h>
+#include <os/video.h>
+#include <os/vga.h>
 #include <asm/gdt.h>
 #include <asm/idt.h>
 #include <asm/pic.h>
-#include <linux/pit.h>
-#include <linux/keyboard.h>
-#include <linux/mouse.h>
-#include <linux/syscall.h>
+#include <os/pit.h>
+#include <os/keyboard.h>
+#include <os/mouse.h>
+#include <os/syscall.h>
 #include <asm/tss.h>
-#include <linux/sched.h>
-#include <linux/rtc.h>
-#include <linux/vfs.h>
+#include <os/sched.h>
+#include <os/rtc.h>
+#include <os/vfs.h>
 #include <asm/fpu.h>
-#include <linux/sb16.h>
-#include <linux/pci.h>
+#include <os/sb16.h>
+#include <os/pci.h>
 
 
-#include <linux/cmdline.h>
+#include <os/cmdline.h>
 #include <asm/pat.h>
-#include <linux/bootdiag.h>
+#include <os/bootdiag.h>
 
-#include <linux/acpi.h>
+#include <os/acpi.h>
 #include <asm/apic.h>
 #include <asm/percpu.h>
-#include <linux/initrd.h>
+#include <os/initrd.h>
 
 
 #include <asm/cpu.h>

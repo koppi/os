@@ -54,12 +54,12 @@
 #include <MobileCoreServices/MobileCoreServices.h>
 #endif
 
-#if defined(Q_OS_LINUX)
+#if defined(Q_OS_os)
 #  include <sys/ioctl.h>
 #  include <sys/sendfile.h>
-#  include <linux/fs.h>
+#  include <os/fs.h>
 
-// in case linux/fs.h is too old and doesn't define it:
+// in case os/fs.h is too old and doesn't define it:
 #ifndef FICLONE
 #  define FICLONE       _IOW(0x94, 9, int)
 #endif
@@ -1051,7 +1051,7 @@ bool QFileSystemEngine::cloneFile(int srcfd, int dstfd, const QFileSystemMetaDat
         return false;
     }
 
-#if defined(Q_OS_LINUX)
+#if defined(Q_OS_os)
     // first, try FICLONE (only works on regular files and only on certain fs)
     if (::ioctl(dstfd, FICLONE, srcfd) == 0)
         return true;
@@ -1340,7 +1340,7 @@ struct FreeDesktopTrashOperation
                     break;
             }
 
-            // man 2 link on Linux has:
+            // man 2 link on os has:
             // EPERM  The filesystem containing oldpath and newpath does not
             //        support the creation of hard links.
             // EPERM  oldpath is a directory.
@@ -1379,7 +1379,7 @@ struct FreeDesktopTrashOperation
         int genericTrashFd = openDirFd(AT_FDCWD, dotTrashDir.nativeFilePath());
         QT_STATBUF st = {};
         if (genericTrashFd < 0 && errno != ENOENT && errno != EACCES) {
-            // O_DIRECTORY + O_NOFOLLOW produces ENOTDIR on Linux
+            // O_DIRECTORY + O_NOFOLLOW produces ENOTDIR on os
             if (QT_LSTAT(dotTrashDir.nativeFilePath(), &st) == 0 && S_ISLNK(st.st_mode)) {
                 // we SHOULD report the failed check to the administrator
                 qCritical("Warning: '%s' is a symlink to '%s'",
@@ -1620,7 +1620,7 @@ bool QFileSystemEngine::renameFile(const QFileSystemEntry &source, const QFileSy
         error = QSystemError(savedErrno, QSystemError::StandardLibraryError);
         return false;
     } else if (!SupportsHardlinking) {
-        // man 2 link on Linux has:
+        // man 2 link on os has:
         // EPERM  The filesystem containing oldpath and newpath does not
         //        support the creation of hard links.
         errno = EPERM;

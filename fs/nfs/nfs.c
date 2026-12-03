@@ -15,17 +15,17 @@
  * @ref net_thread directly, console-driven calls are marshalled through
  * @ref net_exec by the nfs_vfs_* wrappers.
  */
-#include <linux/nfs.h>
-#include <linux/vfs.h>
-#include <linux/net.h>
-#include <linux/tcp.h>
-#include <linux/dns.h>
+#include <os/nfs.h>
+#include <os/vfs.h>
+#include <os/net.h>
+#include <os/tcp.h>
+#include <os/dns.h>
 
 #include <asm/io.h>
-#include <linux/pit.h>
-#include <linux/log.h>
-#include <linux/printf.h>
-#include <linux/string.h>
+#include <os/pit.h>
+#include <os/log.h>
+#include <os/printf.h>
+#include <os/string.h>
 #include <asm/cpu.h>
 
 /* ------------------------------------------------------------------ *
@@ -398,7 +398,7 @@ static int parse_attrs(nfs_attr_t *a) {
 static void skip_ace(void) { gx32(&R); gx32(&R); gx32(&R); gopaque(&R, 0, 0); }
 
 /* Skip an open_delegation4 in the reply stream.
- * NB: Linux knfsd encodes OPEN_DELEGATE_NONE_EXT as 3, not the RFC 8881 value 4;
+ * NB: os knfsd encodes OPEN_DELEGATE_NONE_EXT as 3, not the RFC 8881 value 4;
  * accept both. */
 static void skip_delegation(void) {
     uint32_t dt = gx32(&R);

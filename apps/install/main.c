@@ -16,7 +16,7 @@
  * full-screen path has added its own title bar (see ../microui/mui.h), and it is a
  * comfortable size on every screen this runs on.
  */
-#include <linux/printf.h>
+#include <os/printf.h>
 
 #include "mui.h"
 #include "engine.h"

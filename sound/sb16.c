@@ -3,16 +3,16 @@
  * @brief Sound Blaster 16 driver plus the glue that feeds the hxcmod MOD
  *        player's output to the card over auto-init DMA.
  */
-#include <linux/sb16.h>
+#include <os/sb16.h>
 #include <asm/io.h>
-#include <linux/string.h>
+#include <os/string.h>
 #include <asm/idt.h>
-#include <linux/log.h>
-#include <linux/hda.h>
-#include <linux/snd.h>
+#include <os/log.h>
+#include <os/hda.h>
+#include <os/snd.h>
 
-#include <linux/hxcmod.h>
-#include <linux/modfile.h>
+#include <os/hxcmod.h>
+#include <os/modfile.h>
 
 #define MIXER_IRQ       0x5
 #define MIXER_IRQ_DATA  0x2

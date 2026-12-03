@@ -2,13 +2,13 @@
  * @file usb_hid.c
  * @brief USB HID boot-protocol driver: real USB keyboards and mice.
  */
-#include <linux/usb_hid.h>
-#include <linux/gamepad.h>
-#include <linux/uhci.h>
-#include <linux/keyboard.h>
-#include <linux/mouse.h>
-#include <linux/log.h>
-#include <linux/string.h>
+#include <os/usb_hid.h>
+#include <os/gamepad.h>
+#include <os/uhci.h>
+#include <os/keyboard.h>
+#include <os/mouse.h>
+#include <os/log.h>
+#include <os/string.h>
 
 #define MAX_HID 4
 

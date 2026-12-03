@@ -17,7 +17,7 @@
 #endif
 #include <assert.h>
 
-#ifdef Q_OS_LINUX
+#ifdef Q_OS_os
 #  include "../testlib/3rdparty/valgrind/valgrind_p.h"
 #endif
 
@@ -31,7 +31,7 @@
 #    include <qt_windows.h>
 #    include <processthreadsapi.h>
 #  endif
-#elif defined(Q_OS_LINUX) && defined(Q_PROCESSOR_MIPS_32)
+#elif defined(Q_OS_os) && defined(Q_PROCESSOR_MIPS_32)
 #  include "private/qcore_unix_p.h"
 #elif QT_CONFIG(getauxval) && defined(Q_PROCESSOR_ARM)
 #  include <sys/auxv.h>
@@ -50,7 +50,7 @@
 #define HWCAP_AES               (1 << 3)
 #define HWCAP_CRC32             (1 << 7)
 
-// copied from <linux/auxvec.h>
+// copied from <os/auxvec.h>
 #define AT_HWCAP  16    /* arch dependent hints at CPU capabilities */
 #define AT_HWCAP2 26    /* extension of AT_HWCAP */
 
@@ -400,7 +400,7 @@ static quint64 detectProcessorFeatures()
 
 #elif defined(Q_PROCESSOR_MIPS_32)
 
-#if defined(Q_OS_LINUX)
+#if defined(Q_OS_os)
 //
 // Do not use QByteArray: it could use SIMD instructions itself at
 // some point, thus creating a recursive dependency. Instead, use a
@@ -530,11 +530,11 @@ static inline quint64 detectProcessorFeatures()
     flags |= CpuFeatureDSP;
 #  if defined __mips_dsp_rev && __mips_dsp_rev >= 2
     flags |= CpuFeatureDSPR2;
-#  elif defined(Q_OS_LINUX)
+#  elif defined(Q_OS_os)
     if (procCpuinfoContains("cpu model", "MIPS 74Kc") || procCpuinfoContains("cpu model", "MIPS 74Kf"))
         flags |= CpuFeatureDSPR2;
 #  endif
-#elif defined(Q_OS_LINUX)
+#elif defined(Q_OS_os)
     if (procCpuinfoContains("ASEs implemented", "dsp")) {
         flags |= CpuFeatureDSP;
         if (procCpuinfoContains("cpu model", "MIPS 74Kc") || procCpuinfoContains("cpu model", "MIPS 74Kf"))
@@ -643,7 +643,7 @@ void qDumpCPUFeatures()
 
 // The parameter to _rdrand64_step & _rdseed64_step is unsigned long long for
 // Clang and GCC but unsigned __int64 for MSVC and ICC, which is unsigned long
-// long on Windows, but unsigned long on Linux.
+// long on Windows, but unsigned long on os.
 namespace {
 template <typename F> struct ExtractParameter;
 template <typename T> struct ExtractParameter<int (T *)> { using Type = T; };

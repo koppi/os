@@ -36,7 +36,7 @@
 #if defined(Q_OS_UNIX) && !defined(Q_OS_INTEGRITY)
 #  define QT_USE_MMAP
 #  include <sys/mman.h>
-#  ifdef Q_OS_LINUX
+#  ifdef Q_OS_os
 // since 5.7, so define in case we're being compiled with older kernel headers
 #    define MREMAP_DONTUNMAP    4
 #  elif defined(Q_OS_DARWIN)

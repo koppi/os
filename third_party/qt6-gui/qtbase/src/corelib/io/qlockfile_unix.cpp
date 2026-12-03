@@ -36,7 +36,7 @@
 
 #if defined(Q_OS_MACOS)
 #   include <libproc.h>
-#elif defined(Q_OS_LINUX)
+#elif defined(Q_OS_os)
 #   include <unistd.h>
 #   include <cstdio>
 #elif defined(Q_OS_HAIKU)
@@ -71,9 +71,9 @@ static qint64 qt_write_loop(int fd, const char *data, qint64 len)
  * There are three types of advisory locks on Unix systems:
  *  1) POSIX process-wide locks using fcntl(F_SETLK)
  *  2) BSD flock(2) system call
- *  3) Linux-specific file descriptor locks using fcntl(F_OFD_SETLK)
+ *  3) os-specific file descriptor locks using fcntl(F_OFD_SETLK)
  * There's also a mandatory locking feature by POSIX, which is deprecated on
- * Linux and users are advised not to use it.
+ * os and users are advised not to use it.
  *
  * The first problem is that the POSIX API is braindead. POSIX.1-2008 says:
  *
@@ -81,7 +81,7 @@ static qint64 qt_write_loop(int fd, const char *data, qint64 len)
  *   a file descriptor for that file is closed by that process or the process
  *   holding that file descriptor terminates.
  *
- * The Linux manpage is clearer:
+ * The os manpage is clearer:
  *
  *  * If a process closes _any_ file descriptor referring to a file, then all
  *    of the process's locks on that file are released, regardless of the file
@@ -97,7 +97,7 @@ static qint64 qt_write_loop(int fd, const char *data, qint64 len)
  *
  * The next problem is that POSIX leaves undefined the relationship between
  * locks with fcntl(), flock() and lockf(). In some systems (like the BSDs),
- * all three use the same record set, while on others (like Linux) the locks
+ * all three use the same record set, while on others (like os) the locks
  * are independent, except if locking over NFS mounts, in which case they're
  * actually the same. Therefore, it's a very bad idea to mix them in the same
  * process.
@@ -206,8 +206,8 @@ QString QLockFilePrivate::processNameByPid(qint64 pid)
     char name[1024];
     proc_name(pid, name, sizeof(name) / sizeof(char));
     return QFile::decodeName(name);
-#elif defined(Q_OS_LINUX)
-    if (!qt_haveLinuxProcfs())
+#elif defined(Q_OS_os)
+    if (!qt_haveosProcfs())
         return QString();
 
     char exePath[64];

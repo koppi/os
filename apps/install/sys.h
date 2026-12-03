@@ -3,12 +3,12 @@
  * @brief The installer's window on the kernel: block devices, randomness, restart.
  *
  * Everything the engine and the interface need from outside the process, in one
- * place -- the block syscalls of include/linux/blk.h, `getrandom`, `time` and
+ * place -- the block syscalls of include/os/blk.h, `getrandom`, `time` and
  * `run("reboot")`. The engine itself sees none of this, only @ref inst_dev.
  */
 #pragma once
 
-#include <linux/blk.h>
+#include <os/blk.h>
 #include "engine.h"
 
 /** @brief Describe block device @p idx. @return 1 if there is one, else 0. */

@@ -19,7 +19,7 @@
  * or '=' applies, Backspace rubs out a digit, 'c' clears, 'n' negates, and
  * Esc gives the screen back to the desktop.
  */
-#include <linux/printf.h>
+#include <os/printf.h>
 
 #include "mui.h"
 

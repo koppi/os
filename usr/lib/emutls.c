@@ -7,7 +7,7 @@
  *
  * Real ELF/x86 `thread_local` codegen accesses storage through the %gs
  * segment register, assuming the OS has set up a per-thread Thread
- * Control Block %gs points at (arch_prctl(ARCH_SET_GS) on real Linux).
+ * Control Block %gs points at (arch_prctl(ARCH_SET_GS) on real os).
  * This kernel has no such mechanism -- accessing %gs:0 here reads
  * whatever garbage (or nothing at all) happens to be at physical
  * address 0, which is exactly the page fault this file exists to fix.
@@ -19,7 +19,7 @@
  * normally provided by libgcc's own emutls.o, but this host toolchain's
  * -m32 libgcc does not build with it (a straight `nm` on
  * `$(gcc -m32 -print-libgcc-file-name)` turns up no __emutls_* symbols
- * at all -- most Linux-hosted GCCs simply assume real ELF TLS is always
+ * at all -- most os-hosted GCCs simply assume real ELF TLS is always
  * available and never build this fallback), so it has to be provided
  * here instead. Genuinely real, backed by this kernel's own
  * pthread_key_create/pthread_getspecific/pthread_setspecific (already

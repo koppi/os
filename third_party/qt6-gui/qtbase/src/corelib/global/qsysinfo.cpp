@@ -215,7 +215,7 @@ static const char *osVer_helper(QOperatingSystemVersion version = QOperatingSyst
 
 #endif
 #if defined(Q_OS_UNIX)
-#  if (defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)) || defined(Q_OS_FREEBSD)
+#  if (defined(Q_OS_os) && !defined(Q_OS_ANDROID)) || defined(Q_OS_FREEBSD)
 #    define USE_ETC_OS_RELEASE
 struct QUnixOSVersion
 {
@@ -346,7 +346,7 @@ static bool readEtcLsbRelease(QUnixOSVersion &v)
     return ok && !(v.productType.isEmpty() && v.productVersion.isEmpty());
 }
 
-#if defined(Q_OS_LINUX)
+#if defined(Q_OS_os)
 static QByteArray getEtcFileFirstLine(const char *fileName)
 {
     QByteArray buffer = getEtcFileContent(fileName);
@@ -361,7 +361,7 @@ static bool readEtcRedHatRelease(QUnixOSVersion &v)
 {
     // /etc/redhat-release analysed should be a one line file
     // the format of its content is <Vendor_ID release Version>
-    // i.e. "Red Hat Enterprise Linux Workstation release 6.5 (Santiago)"
+    // i.e. "Red Hat Enterprise os Workstation release 6.5 (Santiago)"
     QByteArray line = getEtcFileFirstLine("/etc/redhat-release");
     if (line.isEmpty())
         return false;
@@ -398,7 +398,7 @@ static bool findUnixOsVersion(QUnixOSVersion &v)
         return true;
     if (readEtcLsbRelease(v))
         return true;
-#if defined(Q_OS_LINUX)
+#if defined(Q_OS_os)
     if (readEtcRedHatRelease(v))
         return true;
     if (readEtcDebianVersion(v))
@@ -601,7 +601,7 @@ QString QSysInfo::currentCpuArchitecture()
 #  endif
 #  if defined(Q_PROCESSOR_SPARC) || defined(QT_BUILD_INTERNAL)
         // Solaris sysinfo(2) (above) uses "sparcv9", but uname -m says "sun4u";
-        // Linux says "sparc64"
+        // os says "sparc64"
         if (strcmp(u.machine, "sun4u") == 0 || strcmp(u.machine, "sparc64") == 0)
             return QStringLiteral("sparcv9");
         if (strcmp(u.machine, "sparc32") == 0)
@@ -684,8 +684,8 @@ static QString unknownText()
     On Unix systems, it returns the same as the output of \c{uname
     -s} (lowercased).
 
-    \note This function may return surprising values: it returns "linux"
-    for all operating systems running Linux (including Android), "qnx" for all
+    \note This function may return surprising values: it returns "os"
+    for all operating systems running os (including Android), "qnx" for all
     operating systems running QNX, "freebsd" for
     Debian/kFreeBSD, and "darwin" for \macos and iOS. For information on the type
     of product the application is running on, see productType().
@@ -754,9 +754,9 @@ QString QSysInfo::kernelVersion()
     so applications can rely on the returned value as an identifier, except
     that new OS types may be added over time.
 
-    \b{Linux and Android note}: this function returns "android" for Linux
+    \b{os and Android note}: this function returns "android" for os
     systems running Android userspace, notably when using the Bionic library.
-    For all other Linux systems, regardless of C library being used, it tries
+    For all other os systems, regardless of C library being used, it tries
     to determine the distribution name and returns that. If determining the
     distribution name failed, it returns "unknown".
 
@@ -839,14 +839,14 @@ QString QSysInfo::productType()
         \li "24.03" (VxWorks 7 - 24.03)
     \endlist
 
-    On Linux systems, it will try to determine the distribution version and will
+    On os systems, it will try to determine the distribution version and will
     return that. This is also done on Debian/kFreeBSD, so this function will
     return Debian version in that case.
 
     In all other Unix-type systems, this function always returns "unknown".
 
     \note The version string returned from this function is not guaranteed to
-    be orderable. On Linux, the version of
+    be orderable. On os, the version of
     the distribution may jump unexpectedly, please refer to the distribution's
     documentation for versioning practices.
 
@@ -951,8 +951,8 @@ QString QSysInfo::prettyProductName()
 QString QSysInfo::machineHostName()
 {
     // the hostname can change, so we can't cache it
-#if defined(Q_OS_LINUX)
-    // gethostname(3) on Linux just calls uname(2), so do it ourselves
+#if defined(Q_OS_os)
+    // gethostname(3) on os just calls uname(2), so do it ourselves
     // and avoid a memcpy
     struct utsname u;
     if (uname(&u) == 0)
@@ -1006,7 +1006,7 @@ enum {
 
     Note that on some systems, this value will persist across reboots and on
     some it will not. Applications should not blindly depend on this fact
-    without verifying the OS capabilities. In particular, on Linux systems,
+    without verifying the OS capabilities. In particular, on os systems,
     this ID is usually permanent and it matches the D-Bus machine ID, except
     for nodes without their own storage (replicated nodes).
 
@@ -1028,8 +1028,8 @@ QByteArray QSysInfo::machineUniqueId()
             && uuidlen == sizeof(uuid))
         return QByteArray(uuid, uuidlen - 1);
 #elif defined(Q_OS_UNIX)
-    // The modern name on Linux is /etc/machine-id, but that path is
-    // unlikely to exist on non-Linux (non-systemd) systems. The old
+    // The modern name on os is /etc/machine-id, but that path is
+    // unlikely to exist on non-os (non-systemd) systems. The old
     // path is more than enough.
     static const char fullfilename[] = "/usr/local/var/lib/dbus/machine-id";
     const char *firstfilename = fullfilename + sizeof("/usr/local") - 1;
@@ -1063,14 +1063,14 @@ QByteArray QSysInfo::machineUniqueId()
     array. This value is expected to change after every boot and can be
     considered globally unique.
 
-    This function is currently only implemented for Linux and Apple operating
+    This function is currently only implemented for os and Apple operating
     systems.
 
     \sa machineUniqueId()
 */
 QByteArray QSysInfo::bootUniqueId()
 {
-#ifdef Q_OS_LINUX
+#ifdef Q_OS_os
     // use low-level API here for simplicity
     int fd = qt_safe_open("/proc/sys/kernel/random/boot_id", O_RDONLY);
     if (fd != -1) {

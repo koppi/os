@@ -7,7 +7,7 @@
 #include <crypto/ed25519.h>
 #include <crypto/bignum256.h>
 #include <crypto/sha2.h>
-#include <linux/string.h>
+#include <os/string.h>
 
 /* p = 2^255 - 19. */
 static const uint8_t P_BE[32] = {

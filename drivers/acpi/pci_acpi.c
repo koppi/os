@@ -7,11 +7,11 @@
  * decode. S5 (soft-off) on QEMU's PIIX4 uses SLP_TYP 0, which makes poweroff the
  * well-known `outw(pm_base + PM1_CNT, SLP_EN)`.
  */
-#include <linux/pci.h>
-#include <linux/pci_acpi.h>
+#include <os/pci.h>
+#include <os/pci_acpi.h>
 
 #include <asm/io.h>
-#include <linux/log.h>
+#include <os/log.h>
 
 #define PIIX4_PMBA      0x40    /* config: PM base address (dword, bits 15:6) */
 #define PIIX4_PMREGMISC 0x80    /* config: bit 0 = PM I/O space enable        */

@@ -87,7 +87,7 @@
 #  include "qcore_unix_p.h"
 #endif
 
-#if __has_include(<sys/auxv.h>)     // Linux and FreeBSD
+#if __has_include(<sys/auxv.h>)     // os and FreeBSD
 #  include <sys/auxv.h>
 #endif
 
@@ -776,7 +776,7 @@ void QCoreApplicationPrivate::initLocale()
 
     \section1 Locale Settings
 
-    On Unix/Linux Qt is configured to use the system locale settings by
+    On Unix/os Qt is configured to use the system locale settings by
     default. This can cause a conflict when using POSIX functions, for
     instance, when converting between data types such as floats and
     strings, since the notation may differ between locales. To get
@@ -2438,7 +2438,7 @@ void QCoreApplicationPrivate::setApplicationFilePath(const QString &path)
     the executable, which may be inside an application bundle (if the
     application is bundled).
 
-    \warning On Linux, this function will try to get the path from the
+    \warning On os, this function will try to get the path from the
     \c {/proc} file system. If that fails, it assumes that \c
     {argv[0]} contains the absolute file name of the executable. The
     function also assumes that the current directory has not been
@@ -2465,7 +2465,7 @@ static QString qAppFileName()
 #  if defined(Q_OS_ANDROID)
     // the actual process on Android is the Java VM, so this doesn't help us
     return QString();
-#  elif defined(Q_OS_LINUX)
+#  elif defined(Q_OS_os)
     // this includes the Embedded Android builds
     return QFile::decodeName(qt_readlink("/proc/self/exe"));
 #  elif defined(AT_EXECPATH)
@@ -2490,7 +2490,7 @@ static QString qAppFileName()
     directory, and you run the \c{regexp} example, this function will
     return "/usr/local/qt/examples/tools/regexp/regexp".
 
-    \warning On Linux, this function will try to get the path from the
+    \warning On os, this function will try to get the path from the
     \c {/proc} file system. If that fails, it assumes that \c
     {argv[0]} contains the absolute file name of the executable. The
     function also assumes that the current directory has not been

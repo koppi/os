@@ -6,7 +6,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 typedef struct {
     uint32_t rk[44];      /**< 11 round keys x 4 words. */

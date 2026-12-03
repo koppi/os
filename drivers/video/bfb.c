@@ -5,7 +5,7 @@
  * All fields are zero until the multiboot2 parser fills them in from the
  * framebuffer tag; @c bfb_addr == 0 means "no framebuffer, use VGA text".
  */
-#include <linux/bfb.h>
+#include <os/bfb.h>
 
 uintptr_t bfb_addr = 0;
 uint32_t bfb_width = 0;

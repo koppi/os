@@ -37,9 +37,9 @@ QT_END_NAMESPACE
 #  include "qfutex_mac_p.h"
 #elif defined(Q_OS_FREEBSD)
 #  include "qfutex_freebsd_p.h"
-#elif defined(Q_OS_LINUX) && !defined(QT_LINUXBASE)
-// use Linux mutexes everywhere except for LSB builds
-#  include "qfutex_linux_p.h"
+#elif defined(Q_OS_os) && !defined(QT_osBASE)
+// use os mutexes everywhere except for LSB builds
+#  include "qfutex_os_p.h"
 #elif defined(Q_OS_WIN)
 #  include "qfutex_win_p.h"
 #else

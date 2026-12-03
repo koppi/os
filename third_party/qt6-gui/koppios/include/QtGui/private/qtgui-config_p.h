@@ -47,7 +47,7 @@
 
 #define QT_FEATURE_libinput_hires_wheel_support -1
 
-#define QT_FEATURE_linuxfb -1
+#define QT_FEATURE_osfb -1
 
 #define QT_FEATURE_vsp2 -1
 

@@ -24,7 +24,7 @@ echo "=== candidate file list ==="
     | grep -vE "qtemporaryfile\.cpp$" \
     | grep -vE "qsavefile\.cpp$" \
     | grep -vE "qstandardpaths_unix\.cpp$" \
-    | grep -vE "qstorageinfo_linux\.cpp$" \
+    | grep -vE "qstorageinfo_os\.cpp$" \
     | grep -vE "qimagescale_sse4\.cpp$" \
     | grep -vE "qdrawhelper_(sse4|ssse3|avx2)\.cpp$" \
     | grep -vFxf "$BOOT/exclude_files.txt" \

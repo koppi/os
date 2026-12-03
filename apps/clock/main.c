@@ -24,7 +24,7 @@
  * Esc gives the screen back to the desktop.
  */
 #include <math.h>
-#include <linux/printf.h>
+#include <os/printf.h>
 
 #include "mui.h"
 

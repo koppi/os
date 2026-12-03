@@ -2,10 +2,10 @@
  * @file cmdline.c
  * @brief Storage + lookup for the bootloader command line (see cmdline.h).
  */
-#include <linux/cmdline.h>
-#include <linux/types.h>
+#include <os/cmdline.h>
+#include <os/types.h>
 
-#include <linux/string.h>
+#include <os/string.h>
 
 char kernel_cmdline[256];
 

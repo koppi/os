@@ -47,14 +47,14 @@ for f in "$QTGEN"/qpa/private/*.h; do
 done
 
 echo "=== 3/6: config headers (qconfig.h, qtcore-config.h, qtgui-config.h, *_p.h, exports) ==="
-cp /usr/include/x86_64-linux-gnu/qt6/QtCore/qconfig.h "$QTGEN/QtCore/qconfig.h"
+cp /usr/include/x86_64-os-gnu/qt6/QtCore/qconfig.h "$QTGEN/QtCore/qconfig.h"
 sed -i 's/"6\.10\.2"/"6.8.4"/; s/QT_VERSION_MINOR 10/QT_VERSION_MINOR 8/; s/QT_VERSION_PATCH 2/QT_VERSION_PATCH 4/' "$QTGEN/QtCore/qconfig.h"
 
 Q="${QT_SDK_INCLUDE:-$HOME/.cache/qgcoder-wasm/Qt/6.10.2/gcc_64/include}"   # any installed Qt 6.10 SDK: source of the config headers
 if [ -d "$Q" ]; then
     cp "$Q/QtCore/6.10.2/QtCore/private/qconfig_p.h" "$QTGEN/QtCore/private/" 2>/dev/null || true
     cp "$Q/QtCore/6.10.2/QtCore/private/qtcore-config_p.h" "$QTGEN/QtCore/private/" 2>/dev/null || true
-    # that reference SDK is a real desktop Linux build with real backtrace()
+    # that reference SDK is a real desktop os build with real backtrace()
     # support; koppios has none (no execinfo.h equivalent) -- without this,
     # qlogging_p.h's `__has_include(<cxxabi.h>) && QT_CONFIG(backtrace)` sees
     # a real host <cxxabi.h> and turns on execinfo-backtrace code this target
@@ -244,11 +244,11 @@ python3 "$BOOT/gen_camel.py" "$SCRATCH"
 echo '#include "qhashfunctions.h"' > "$QTGEN/QtCore/QHashFunctions"
 echo '#include "qrgb.h"' > "$QTGEN/QtGui/QRgb"
 
-# The reference SDK's qtgui-config_p.h reflects a desktop Linux build; turn
+# The reference SDK's qtgui-config_p.h reflects a desktop os build; turn
 # off every feature that needs a platform backend / external lib koppios
 # does not have, so QT_CONFIG() code paths that would reference them
 # (e.g. qkeymapper.cpp's QEvdevKeyMapper dynamic_cast) are not compiled in.
-for f in evdev kms drm_atomic linuxfb vnc egl_x11 eglfs eglfs_egldevice eglfs_gbm eglfs_x11 \
+for f in evdev kms drm_atomic osfb vnc egl_x11 eglfs eglfs_egldevice eglfs_gbm eglfs_x11 \
          xcb_glx xcb_egl_plugin xcb_xlib xkbcommon xkbcommon_x11 xlib tuiotouch multiprocess \
          accessibility_atspi_bridge vkgen vkkhrdisplay fontconfig run_opengl_tests \
          wayland_client wayland_server wayland_egl wayland_drm_egl_server_buffer \
@@ -260,7 +260,7 @@ for f in evdev kms drm_atomic linuxfb vnc egl_x11 eglfs eglfs_egldevice eglfs_gb
 done
 
 # Same idea for QtCore: the SDK-derived qconfig.h / qtcore-config_p.h reflect
-# a desktop Linux build (zstd, zlib, ICU, glib, inotify, renameat2, pidfd).
+# a desktop os build (zstd, zlib, ICU, glib, inotify, renameat2, pidfd).
 # None of those libraries/syscalls exist on koppios.
 sed -i 's/^#define QT_FEATURE_zstd 1$/#define QT_FEATURE_zstd -1/' "$QTGEN/QtCore/qconfig.h"
 grep -q '^#define QT_NO_COMPRESS' "$QTGEN/QtCore/qconfig.h" || echo '#define QT_NO_COMPRESS' >> "$QTGEN/QtCore/qconfig.h"

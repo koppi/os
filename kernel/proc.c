@@ -3,24 +3,24 @@
  * @brief Process lifecycle: address-space creation, ELF load, stack/heap/argv
  *        setup, the initial iret frame, exit and teardown.
  */
-#include <linux/proc.h>
+#include <os/proc.h>
 #include <asm/io.h>
 #include <asm/tss.h>
-#include <linux/elf.h>
-#include <linux/sched.h>
-#include <linux/string.h>
-#include <linux/kheap.h>
-#include <linux/printf.h>
-#include <linux/sched.h>
-#include <linux/pit.h>
+#include <os/elf.h>
+#include <os/sched.h>
+#include <os/string.h>
+#include <os/kheap.h>
+#include <os/printf.h>
+#include <os/sched.h>
+#include <os/pit.h>
 #include <asm/percpu.h>
-#include <linux/spinlock.h>
-#include <linux/log.h>
-#include <linux/video.h>
-#include <linux/wm.h>
-#include <linux/keyboard.h>
-#include <linux/mouse.h>
-#include <linux/snd.h>
+#include <os/spinlock.h>
+#include <os/log.h>
+#include <os/video.h>
+#include <os/wm.h>
+#include <os/keyboard.h>
+#include <os/mouse.h>
+#include <os/snd.h>
 #include <asm/gdt.h>
 
 /*

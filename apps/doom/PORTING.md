@@ -136,7 +136,7 @@ A USB pad reaches the game through `getpad` (#45), which copies out the
 state of one pad: buttons numbered **the way the pad's own report descriptor
 numbers them**, two sticks scaled to ±32767 (+y down), two analog triggers, and
 the D-pad as four bits however the pad sent it (see
-[`include/linux/gamepad.h`](../../include/linux/gamepad.h)). The kernel keeps no table of which pad numbers
+[`include/os/gamepad.h`](../../include/os/gamepad.h)). The kernel keeps no table of which pad numbers
 which button — that is what SDL's controller database is for — so what a
 button *does* is the game's business, and it is all in one place:
 `doomgeneric_koppi.c`, under "Game controller".

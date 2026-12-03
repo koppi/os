@@ -6,13 +6,13 @@
  * the VFS operation vector (open, read, ls, cd, touch, delete) over the raw
  * sector reads provided by the block driver. One sector per cluster is assumed.
  */
-#include <linux/assert.h>
-#include <linux/string.h>
-#include <linux/fat.h>
-#include <linux/fat_mount.h>
+#include <os/assert.h>
+#include <os/string.h>
+#include <os/fat.h>
+#include <os/fat_mount.h>
 
-#include <linux/kheap.h>
-#include <linux/printf.h>
+#include <os/kheap.h>
+#include <os/printf.h>
 
 #define SECTOR_SIZE 512
 

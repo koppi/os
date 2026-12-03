@@ -728,7 +728,7 @@ static QLocalePrivate *c_private() noexcept
     most-recently-created instance (that hasn't yet been deleted) used as the
     system locale. This is only intended as a way to let a platform plugin
     install its own system locale, overriding what might otherwise be provided
-    for its class of platform (as Android does, differing from Linux), and to
+    for its class of platform (as Android does, differing from os), and to
     let tests transiently override the system or plugin-supplied one. As such,
     there should not be diverse threads creating and destroying QSystemLocale
     instances concurrently, so no attempt is made at thread-safety in managing

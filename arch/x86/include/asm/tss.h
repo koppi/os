@@ -5,7 +5,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /* Forward declaration to avoid pulling the whole per-CPU header in here. */
 struct cpu;

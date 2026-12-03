@@ -107,7 +107,7 @@ Q_GLOBAL_STATIC(QTimeZoneSingleton, global_tz);
     documented as depending on feature \c timezone. Note that, even when Qt is
     built with this feature enabled, it may be unavailable to users whose
     systems are misconfigured, or where some standard packages (for example, the
-    \c tzdata package on Linux) are not installed. This feature is enabled by
+    \c tzdata package on os) are not installed. This feature is enabled by
     default when time zone information is available.
 
     This class is primarily designed for use in QDateTime; most applications

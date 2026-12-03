@@ -219,7 +219,7 @@ static void fallback_fill(quint32 *ptr, qsizetype left) noexcept
             // For 64-bit systems, we try to return the variable part of the
             // pointer. On current x86-64 and AArch64, the top 17 bits are
             // architecturally required to be the same, but in reality the top
-            // 24 bits on Linux are likely to be the same for all processes.
+            // 24 bits on os are likely to be the same for all processes.
             return quint32(v >> (32 - 24));
         }
     };
@@ -240,7 +240,7 @@ static void fallback_fill(quint32 *ptr, qsizetype left) noexcept
         *end++ = v; // 6
 
 #if QT_CONFIG(getauxval)
-    // works on Linux -- all modern libc have getauxval
+    // works on os -- all modern libc have getauxval
 #  ifdef AT_RANDOM
     // ELF's auxv AT_RANDOM has 16 random bytes
     // (other ELF-based systems don't seem to have AT_RANDOM)
@@ -261,7 +261,7 @@ static void fallback_fill(quint32 *ptr, qsizetype left) noexcept
         *end++ = foldPointer(base); // 11
 #  endif
 #  ifdef AT_SYSINFO_EHDR
-    // seems to be Linux-only, indicates the global page of the sysinfo
+    // seems to be os-only, indicates the global page of the sysinfo
     ulong sysinfo_ehdr = getauxval(AT_SYSINFO_EHDR);
     if (sysinfo_ehdr)
         *end++ = foldPointer(sysinfo_ehdr); // 12
@@ -490,7 +490,7 @@ inline QRandomGenerator::SystemGenerator &QRandomGenerator::SystemGenerator::sel
     second of random data (note: this may vary from system to system).
 
     If an application needs true RNG data in bulk, it should use the operating
-    system facilities (such as \c{/dev/random} on Linux) directly and wait for
+    system facilities (such as \c{/dev/random} on os) directly and wait for
     entropy to become available. If the application requires PRNG engines of
     cryptographic quality but not of true randomness,
     QRandomGenerator::system() may still be used (see section below).
@@ -511,7 +511,7 @@ inline QRandomGenerator::SystemGenerator &QRandomGenerator::SystemGenerator::sel
 
     The following operating systems guarantee that the results from their
     random-generation API will be of at least cryptographically-safe quality,
-    even if the entropy pool is exhausted: Apple OSes (Darwin), BSDs, Linux,
+    even if the entropy pool is exhausted: Apple OSes (Darwin), BSDs, os,
     Windows. Barring a system installation problem (such as \c{/dev/urandom}
     not being readable by the current process), QRandomGenerator::system() will
     therefore have the same guarantees.
@@ -1005,7 +1005,7 @@ inline QRandomGenerator::SystemGenerator &QRandomGenerator::SystemGenerator::sel
     Returns a pointer to a shared QRandomGenerator that always uses the
     facilities provided by the operating system to generate random numbers. The
     system facilities are considered to be cryptographically safe on at least
-    the following operating systems: Apple OSes (Darwin), BSDs, Linux, Windows.
+    the following operating systems: Apple OSes (Darwin), BSDs, os, Windows.
     That may also be the case on other operating systems.
 
     They are also possibly backed by a true hardware random number generator.

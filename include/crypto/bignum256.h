@@ -12,7 +12,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /** 256-bit unsigned integer, little-endian words (w[0] = bits 0..31). */
 typedef struct { uint32_t w[8]; } u256;

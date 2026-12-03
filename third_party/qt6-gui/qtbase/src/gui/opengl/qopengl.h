@@ -32,7 +32,7 @@
 // e.g. Apple uses void* for GLhandleARB whereas other platforms
 // use unsigned int.
 //
-// For the "uncontrolled" Windows and Linux platforms we use the
+// For the "uncontrolled" Windows and os platforms we use the
 // official Khronos headers. On these platforms this gives
 // access to additional functionality the drivers may expose but
 // which the system headers do not.

@@ -14,40 +14,40 @@
  * @ref main_proc. Each CPU's LAPIC timer then calls @ref schedule on every tick
  * while @c sched_on is set and its per-CPU preemption gate is open.
  */
-#include <linux/sched.h>
+#include <os/sched.h>
 
 #include <asm/io.h>
-#include <linux/kheap.h>
-#include <linux/ssh.h>
+#include <os/kheap.h>
+#include <os/ssh.h>
 #include <asm/paging.h>
-#include <linux/pit.h>
-#include <linux/proc.h>
+#include <os/pit.h>
+#include <os/proc.h>
 #include <asm/tss.h>
-#include <linux/string.h>
+#include <os/string.h>
 #include <asm/apic.h>
 #include <asm/percpu.h>
-#include <linux/spinlock.h>
-#include <linux/panic.h>
+#include <os/spinlock.h>
+#include <os/panic.h>
 
-#include <linux/commands.h>
-#include <linux/graphics.h>
-#include <linux/kconsole.h>
-#include <linux/pcspk.h>
-#include <linux/printf.h>
-#include <linux/video.h>
+#include <os/commands.h>
+#include <os/graphics.h>
+#include <os/kconsole.h>
+#include <os/pcspk.h>
+#include <os/printf.h>
+#include <os/video.h>
 
-#include <linux/floppy.h>
-#include <linux/ata.h>
-#include <linux/ahci.h>
-#include <linux/nvme.h>
-#include <linux/initrd.h>
-#include <linux/cmdline.h>
-#include <linux/usb.h>
-#include <linux/e1000.h>
-#include <linux/net.h>
-#include <linux/sb16.h>
-#include <linux/hda.h>
-#include <linux/virtio_gpu.h>
+#include <os/floppy.h>
+#include <os/ata.h>
+#include <os/ahci.h>
+#include <os/nvme.h>
+#include <os/initrd.h>
+#include <os/cmdline.h>
+#include <os/usb.h>
+#include <os/e1000.h>
+#include <os/net.h>
+#include <os/sb16.h>
+#include <os/hda.h>
+#include <os/virtio_gpu.h>
 
 /** Master switch (pit.c): non-zero once the scheduler is live. */
 extern uint8_t sched_on;

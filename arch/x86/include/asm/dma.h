@@ -6,7 +6,7 @@
 #pragma once
 
 //#include <hal/hal.h>
-#include <linux/types.h>
+#include <os/types.h>
 
 #define DMA0_STATUS_REG             0x08
 #define DMA0_COMMAND_REG            0x08

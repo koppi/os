@@ -8,12 +8,12 @@
  * pushed the image past 2 MiB, so @c page_table_malloc was quietly zeroing the
  * GDT / IDT / per-CPU tables. Tracked by a small bitmap (one bit per 4 KiB).
  */
-#include <linux/string.h>
-#include <linux/memory.h>
-#include <linux/mm.h>
-#include <linux/proc.h>
-#include <linux/spinlock.h>
-#include <linux/log.h>
+#include <os/string.h>
+#include <os/memory.h>
+#include <os/mm.h>
+#include <os/proc.h>
+#include <os/spinlock.h>
+#include <os/log.h>
 
 /** Number of 4 KiB blocks in the storage window (512 KiB). Every 4 MiB of address space a
  *  process (or the kernel) maps costs one, so a bigger RAM disk and a thread region that can

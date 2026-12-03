@@ -854,7 +854,7 @@ QByteArray qUncompress(const uchar* data, qsizetype nbytes)
     bytes it stores (aside from a few legacy cases where it uses ASCII).
     Furthermore, QString is used throughout in the Qt API. The two main cases
     where QByteArray is appropriate are when you need to store raw binary data,
-    and when memory conservation is critical (e.g., with Qt for Embedded Linux).
+    and when memory conservation is critical (e.g., with Qt for Embedded os).
 
     One way to initialize a QByteArray is simply to pass a \c{const
     char *} to its constructor. For example, the following code

@@ -25,7 +25,7 @@
 #ifndef __ASSEMBLER__
 
 //#include <stddef.h>
-#include <linux/types.h>
+#include <os/types.h>
 #include <asm/memmap.h>
 
 /** Convert 32-bit multiboot address to a pointer. */

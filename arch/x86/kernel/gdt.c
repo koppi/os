@@ -5,7 +5,7 @@
 #include <asm/gdt.h>
 #include <asm/tss.h>
 #include <asm/percpu.h>
-#include <linux/spinlock.h>
+#include <os/spinlock.h>
 
 /**
  * Number of GDT slots: 0 null, 1-4 flat code/data rings, then one TSS

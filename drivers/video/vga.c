@@ -5,9 +5,9 @@
  *        Used as the console when the loader provides no framebuffer.
  */
 #include <asm/io.h>
-#include <linux/string.h>
-#include <linux/log.h>
-#include <linux/vga.h>
+#include <os/string.h>
+#include <os/log.h>
+#include <os/vga.h>
 
 /**
  * Current row, column, and color.

@@ -7,36 +7,36 @@
  * fixed buffer without a length check.
  */
 
-#include <linux/string.h>
-#include <linux/mm.h>
-#include <linux/kheap.h>
-#include <linux/printf.h>
-#include <linux/log.h>
-#include <linux/sched.h>
-#include <linux/vfs.h>
+#include <os/string.h>
+#include <os/mm.h>
+#include <os/kheap.h>
+#include <os/printf.h>
+#include <os/log.h>
+#include <os/sched.h>
+#include <os/vfs.h>
 #include <asm/io.h>
-#include <linux/pci.h>
-#include <linux/pci_acpi.h>
-#include <linux/pci_ac97.h>
-#include <linux/hda.h>
-#include <linux/sb16.h>
-#include <linux/e1000.h>
-#include <linux/net.h>
-#include <linux/dhcp.h>
-#include <linux/dns.h>
-#include <linux/icmp.h>
-#include <linux/tcp.h>
-#include <linux/ntp.h>
-#include <linux/nfs.h>
-#include <linux/ssh.h>
-#include <linux/rtc.h>
-#include <linux/keyboard.h>
-#include <linux/usb_hid.h>
-#include <linux/gamepad.h>
+#include <os/pci.h>
+#include <os/pci_acpi.h>
+#include <os/pci_ac97.h>
+#include <os/hda.h>
+#include <os/sb16.h>
+#include <os/e1000.h>
+#include <os/net.h>
+#include <os/dhcp.h>
+#include <os/dns.h>
+#include <os/icmp.h>
+#include <os/tcp.h>
+#include <os/ntp.h>
+#include <os/nfs.h>
+#include <os/ssh.h>
+#include <os/rtc.h>
+#include <os/keyboard.h>
+#include <os/usb_hid.h>
+#include <os/gamepad.h>
 #include <asm/percpu.h>
-#include <linux/commands.h>
-#include <linux/blk.h>
-#include <linux/coreutils.h>
+#include <os/commands.h>
+#include <os/blk.h>
+#include <os/coreutils.h>
 
 /** Scratch buffer used to assemble an absolute path before a VFS call. */
 static char senddir[64];

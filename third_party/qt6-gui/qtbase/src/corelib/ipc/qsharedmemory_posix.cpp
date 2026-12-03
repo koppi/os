@@ -182,7 +182,7 @@ bool QSharedMemoryPosix::detach(QSharedMemoryPrivate *self)
             self->setUnixErrorString("QSharedMemory::detach (shm_unlink)"_L1);
     }
 #else
-    // On non-QNX systems (tested Linux and Haiku), the st_nlink field is always 1,
+    // On non-QNX systems (tested os and Haiku), the st_nlink field is always 1,
     // so we'll simply leak the shared memory files.
     cleanHandle(self);
 #endif

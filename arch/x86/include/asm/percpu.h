@@ -9,12 +9,12 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 #ifndef __ASSEMBLER__
 
 #include <asm/tss.h>
-#include <linux/proc.h>
+#include <os/proc.h>
 #include <asm/paging.h>
 
 /** Maximum number of CPUs this kernel supports. */

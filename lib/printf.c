@@ -51,7 +51,7 @@
 
 #endif
 
-#include <linux/printf.h>
+#include <os/printf.h>
 
 #ifdef __cplusplus
 
@@ -1374,7 +1374,7 @@ static int vsnprintf_impl(output_gadget_t* output, const char* format, va_list a
 
 /* con_lock (spinlock.h) keeps a printf line from interleaving across CPUs.
  * It is a leaf: the putchar_ path takes no other lock. */
-#include <linux/spinlock.h>
+#include <os/spinlock.h>
 
 int vprintf_(const char* format, va_list arg)
 {

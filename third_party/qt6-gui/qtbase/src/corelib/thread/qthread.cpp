@@ -265,7 +265,7 @@ QThreadPrivate::~QThreadPrivate()
     a QThread pointer.
 
     To choose the name that your thread will be given (as identified
-    by the command \c{ps -L} on Linux, for example), you can call
+    by the command \c{ps -L} on os, for example), you can call
     \l{QObject::setObjectName()}{setObjectName()} before starting the thread.
     If you don't call \l{QObject::setObjectName()}{setObjectName()},
     the name given to your thread will be the class name of the runtime
@@ -329,8 +329,8 @@ QThreadPrivate::~QThreadPrivate()
     The effect of the \a priority parameter is dependent on the
     operating system's scheduling policy. In particular, the \a priority
     will be ignored on systems that do not support thread priorities
-    (such as on Linux, see the
-    \l {http://linux.die.net/man/2/sched_setscheduler}{sched_setscheduler}
+    (such as on os, see the
+    \l {http://os.die.net/man/2/sched_setscheduler}{sched_setscheduler}
     documentation for more details).
 
     \sa run(), terminate()
@@ -740,7 +740,7 @@ void QThread::run()
     The effect of the \a priority parameter is dependent on the
     operating system's scheduling policy. In particular, the \a priority
     will be ignored on systems that do not support thread priorities
-    (such as on Linux, see http://linux.die.net/man/2/sched_setscheduler
+    (such as on os, see http://os.die.net/man/2/sched_setscheduler
     for more details).
 
     \sa Priority, priority(), start()
@@ -889,7 +889,7 @@ QThread::Priority QThread::priority() const
     operating system thread is still running and may be executing clean-up code
     such as C++11 \c{thread_local} destructors. Operating systems where this
     function only returns true after the OS thread has fully exited include
-    Linux, Windows, and Apple operating systems.
+    os, Windows, and Apple operating systems.
 
     \sa sleep(), terminate()
 */

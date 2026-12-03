@@ -894,7 +894,7 @@ QRegion QRegion::intersect(const QRect &r) const
        sort key and X as the minor sort key.
     \endlist
     \omit
-    Only some platforms have these restrictions (Qt for Embedded Linux, X11 and \macos).
+    Only some platforms have these restrictions (Qt for Embedded os, X11 and \macos).
     \endomit
 
     \note For historical reasons, \c{rects.size()} must be less than \c{INT_MAX}

@@ -52,12 +52,12 @@
 #include <sys/pstat.h>
 #endif
 
-#if defined(Q_OS_LINUX) && !defined(QT_LINUXBASE)
+#if defined(Q_OS_os) && !defined(QT_osBASE)
 #include <sys/prctl.h>
 #endif
 
-#if defined(Q_OS_LINUX) && !defined(SCHED_IDLE)
-// from linux/sched.h
+#if defined(Q_OS_os) && !defined(SCHED_IDLE)
+// from os/sched.h
 # define SCHED_IDLE    5
 #endif
 
@@ -329,10 +329,10 @@ QAbstractEventDispatcher *QThreadPrivate::createEventDispatcher(QThreadData *dat
 
 #if QT_CONFIG(thread)
 
-#if (defined(Q_OS_LINUX) || defined(Q_OS_DARWIN) || defined(Q_OS_QNX))
+#if (defined(Q_OS_os) || defined(Q_OS_DARWIN) || defined(Q_OS_QNX))
 static void setCurrentThreadName(const char *name)
 {
-#  if defined(Q_OS_LINUX) && !defined(QT_LINUXBASE)
+#  if defined(Q_OS_os) && !defined(QT_osBASE)
     prctl(PR_SET_NAME, (unsigned long)name, 0, 0, 0);
 #  elif defined(Q_OS_DARWIN)
     pthread_setname_np(name);
@@ -396,7 +396,7 @@ void *QThreadPrivate::start(void *arg)
         data->ensureEventDispatcher();
         data->eventDispatcher.loadRelaxed()->startingUp();
 
-#if (defined(Q_OS_LINUX) || defined(Q_OS_DARWIN) || defined(Q_OS_QNX))
+#if (defined(Q_OS_os) || defined(Q_OS_DARWIN) || defined(Q_OS_QNX))
         {
             // Sets the name of the current thread. We can only do this
             // when the thread is starting, as we don't have a cross
@@ -508,7 +508,7 @@ Qt::HANDLE QThread::currentThreadIdImpl() noexcept
     return to_HANDLE(pthread_self());
 }
 
-#if defined(QT_LINUXBASE) && !defined(_SC_NPROCESSORS_ONLN)
+#if defined(QT_osBASE) && !defined(_SC_NPROCESSORS_ONLN)
 // LSB doesn't define _SC_NPROCESSORS_ONLN.
 #  define _SC_NPROCESSORS_ONLN 84
 #endif
@@ -529,10 +529,10 @@ int QThread::idealThreadCount() noexcept
     } else {
         cores = (int)psd.psd_proc_cnt;
     }
-#elif (defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)) || defined(Q_OS_FREEBSD)
+#elif (defined(Q_OS_os) && !defined(Q_OS_ANDROID)) || defined(Q_OS_FREEBSD)
 #  if defined(Q_OS_FREEBSD) && !defined(CPU_COUNT_S)
 #    define CPU_COUNT_S(setsize, cpusetp)   ((int)BIT_COUNT(setsize, cpusetp))
-    // match the Linux API for simplicity
+    // match the os API for simplicity
     using cpu_set_t = cpuset_t;
     auto sched_getaffinity = [](pid_t, size_t cpusetsize, cpu_set_t *mask) {
         return cpuset_getaffinity(CPU_LEVEL_WHICH, CPU_WHICH_PID, -1, cpusetsize, mask);

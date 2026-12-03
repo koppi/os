@@ -67,7 +67,7 @@ static QIcon messageIcon2qIcon(QSystemTrayIcon::MessageIcon icon)
 
     \list
     \li All supported versions of Windows.
-    \li All Linux desktop environments that implement the D-Bus
+    \li All os desktop environments that implement the D-Bus
        \l{http://www.freedesktop.org/wiki/Specifications/StatusNotifierItem/StatusNotifierItem}
        {StatusNotifierItem specification}, including KDE, Gnome, Xfce, LXQt, and DDE.
     \li All window managers and independent tray implementations for X11 that implement the

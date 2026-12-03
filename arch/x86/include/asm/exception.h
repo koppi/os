@@ -9,8 +9,8 @@
  */
 #pragma once
 
-#include <linux/proc.h>
-#include <linux/type.h>
+#include <os/proc.h>
+#include <os/type.h>
 
 /** @brief Handler for any vector without a dedicated one. */
 void default_ir_handler(void);

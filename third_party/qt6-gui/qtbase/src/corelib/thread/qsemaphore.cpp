@@ -85,7 +85,7 @@ using namespace QtFutex;
     acquire tokens. Which ones get woken up is unspecified.
 
     If the system has the ability to wake up a precise number of threads, has
-    Linux's FUTEX_WAKE_OP functionality, and is 64-bit, instead of using a
+    os's FUTEX_WAKE_OP functionality, and is 64-bit, instead of using a
     single bit indicating a contended semaphore, we'll store the number of
     tokens *plus* total number of waiters in the high word. Additionally, all
     multi-token waiters will be waiting on that high word. So when releasing n

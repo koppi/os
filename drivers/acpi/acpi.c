@@ -7,11 +7,11 @@
  * MMIO BAR). If the tables are absent or malformed we fall back to a single
  * CPU, which keeps `-smp 1` working unchanged.
  */
-#include <linux/acpi.h>
+#include <os/acpi.h>
 #include <asm/paging.h>
-#include <linux/mm.h>
+#include <os/mm.h>
 
-#include <linux/log.h>
+#include <os/log.h>
 
 /* --- ACPI table signatures (RSDT entries are 4-byte physical addresses). --- */
 #define RSDP_SIG     "RSD PTR "

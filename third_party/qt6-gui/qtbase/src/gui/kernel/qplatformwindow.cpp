@@ -301,7 +301,7 @@ void QPlatformWindow::setParent(const QPlatformWindow *parent)
   Reimplement to set the window title to \a title.
 
   The implementation might want to append the application display name to
-  the window title, like Windows and Linux do.
+  the window title, like Windows and os do.
 
   \sa QGuiApplication::applicationDisplayName()
 */

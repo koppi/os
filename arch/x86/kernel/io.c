@@ -3,12 +3,12 @@
  * @brief Interrupt-flag control, CPU halt, QEMU shutdown and tick-based sleep.
  */
 #include <asm/io.h>
-#include <linux/pit.h> // for get_tick_count()
-#include <linux/printf.h>
-#include <linux/log.h>
-#include <linux/pci_acpi.h>
+#include <os/pit.h> // for get_tick_count()
+#include <os/printf.h>
+#include <os/log.h>
+#include <os/pci_acpi.h>
 #include <asm/percpu.h>
-#include <linux/sched.h>
+#include <os/sched.h>
 
 /** @brief Execute one @c hlt instruction. */
 void halt() {

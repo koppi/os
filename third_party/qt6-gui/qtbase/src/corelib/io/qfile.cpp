@@ -586,8 +586,8 @@ QFile::rename(const QString &newName)
             return false;
         }
 
-#if defined(Q_OS_LINUX) && QT_CONFIG(temporaryfile)
-        // rename() on Linux simply does nothing when renaming "foo" to "Foo" on a case-insensitive
+#if defined(Q_OS_os) && QT_CONFIG(temporaryfile)
+        // rename() on os simply does nothing when renaming "foo" to "Foo" on a case-insensitive
         // FS, such as FAT32. Move the file away and rename in 2 steps to work around.
         QTemporaryFileName tfn(d->fileName);
         QFileSystemEntry src(d->fileName);
@@ -622,7 +622,7 @@ QFile::rename(const QString &newName)
         d->setError(QFile::RenameError,
                     tr("Error while renaming: %1").arg(error.toString()));
         return false;
-#endif // Q_OS_LINUX
+#endif // Q_OS_os
     }
     unsetError();
     close();

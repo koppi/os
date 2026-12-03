@@ -7,15 +7,15 @@
  * configuration, select it, then walk the interface/endpoint descriptors and
  * offer each HID interface to @ref usb_hid.c.
  */
-#include <linux/usb.h>
-#include <linux/uhci.h>
-#include <linux/xhci.h>
-#include <linux/ehci.h>
-#include <linux/usb_hid.h>
-#include <linux/usb_hub.h>
-#include <linux/cmdline.h>
-#include <linux/log.h>
-#include <linux/string.h>
+#include <os/usb.h>
+#include <os/uhci.h>
+#include <os/xhci.h>
+#include <os/ehci.h>
+#include <os/usb_hid.h>
+#include <os/usb_hub.h>
+#include <os/cmdline.h>
+#include <os/log.h>
+#include <os/string.h>
 #include <asm/io.h>
 
 #define MAX_DEVICES 8

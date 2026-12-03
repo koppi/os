@@ -11,20 +11,20 @@ CREATE_SUBDIRS         = NO
 INPUT                  = arch block crypto drivers fs include init kernel lib mm net sound apps
 FILE_PATTERNS          = *.c *.h *.S
 RECURSIVE              = YES
-EXCLUDE                = lib/printf.c include/linux/printf.h \
-                         lib/microui.c include/linux/microui.h \
-                         sound/hxcmod.c include/linux/hxcmod.h \
-                         include/linux/ssfn.h \
-                         lib/rbtree.c include/linux/rbtree.h \
-                         lib/list.c include/linux/list.h \
-                         lib/hashtable.c include/linux/hashtable.h \
-                         lib/queue.c include/linux/queue.h \
-                         lib/stack.c include/linux/stack.h \
+EXCLUDE                = lib/printf.c include/os/printf.h \
+                         lib/microui.c include/os/microui.h \
+                         sound/hxcmod.c include/os/hxcmod.h \
+                         include/os/ssfn.h \
+                         lib/rbtree.c include/os/rbtree.h \
+                         lib/list.c include/os/list.h \
+                         lib/hashtable.c include/os/hashtable.h \
+                         lib/queue.c include/os/queue.h \
+                         lib/stack.c include/os/stack.h \
                          arch/x86/lib/arith64.c \
                          lib/qsort.c lib/qsort_r.c \
-                         lib/ctype.c include/linux/ctype.h \
-                         lib/hash_string.c include/linux/hash_string.h \
-                         include/linux/fat_mount.h
+                         lib/ctype.c include/os/ctype.h \
+                         lib/hash_string.c include/os/hash_string.h \
+                         include/os/fat_mount.h
 EXCLUDE_PATTERNS       = */iso/* */docs/*
 INCLUDE_PATH           = include arch/x86/include
 PREDEFINED             = DEBUG __ASSEMBLER__=0 "__attribute__(x)=" "volatile="

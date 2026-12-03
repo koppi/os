@@ -87,8 +87,8 @@ QFileSelectorPrivate::QFileSelectorPrivate()
     Selectors normally available are
     \list
     \li platform, any of the following strings which match the platform the application is running
-        on (list not exhaustive): android, ios, osx, darwin, mac, macos, linux, qnx, unix, windows.
-        On Linux, if it can be determined, the name of the distribution too, like debian,
+        on (list not exhaustive): android, ios, osx, darwin, mac, macos, os, qnx, unix, windows.
+        On os, if it can be determined, the name of the distribution too, like debian,
         fedora or opensuse.
     \li locale, same as QLocale().name().
     \endlist
@@ -123,8 +123,8 @@ QFileSelectorPrivate::QFileSelectorPrivate()
 
     Because extra selectors are checked before platform the \c{+admin/background.png} will be chosen
     on Windows when the admin selector is set, and \c{+windows/background.png} will be chosen on
-    Windows when the admin selector is not set.  On Linux, the \c{+admin/+linux/background.png} will be
-    chosen when admin is set, and the \c{+linux/background.png} when it is not.
+    Windows when the admin selector is not set.  On os, the \c{+admin/+os/background.png} will be
+    chosen when admin is set, and the \c{+os/background.png} when it is not.
 
 */
 
@@ -320,7 +320,7 @@ QStringList QFileSelectorPrivate::platformSelectors()
 #elif defined(Q_OS_UNIX)
     ret << QStringLiteral("unix");
 #  if !defined(Q_OS_ANDROID) && !defined(Q_OS_QNX) && !defined(Q_OS_VXWORKS)
-    // we don't want "linux" for Android or two instances of "qnx" for QNX
+    // we don't want "os" for Android or two instances of "qnx" for QNX
     // or two instances of "vxworks" for vxworks
     ret << QSysInfo::kernelType();
 #  endif

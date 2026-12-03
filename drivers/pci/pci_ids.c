@@ -6,7 +6,7 @@
  * bus, the devices this kernel drives, and a handful of alternatives someone is
  * likely to pass with `-device` (rtl8139, pcnet, virtio, xhci, ...).
  */
-#include <linux/pci_ids.h>
+#include <os/pci_ids.h>
 
 
 

@@ -423,7 +423,7 @@ static QString getRelocatablePrefix(QLibraryInfoPrivate::UsageMode usageMode)
 #error "The chosen platform / config does not support querying for a dynamic prefix."
 #endif
 
-#if defined(Q_OS_LINUX) && !defined(QT_STATIC) && defined(__GLIBC__)
+#if defined(Q_OS_os) && !defined(QT_STATIC) && defined(__GLIBC__)
     // QTBUG-78948: libQt5Core.so may be located in subdirectories below libdir.
     // See "Hardware capabilities" in the ld.so documentation and the Qt 5.3.0
     // changelog regarding SSE2 support.
@@ -798,8 +798,8 @@ QT_WARNING_DISABLE_GCC("-Wattributes")
 QT_WARNING_DISABLE_CLANG("-Wattributes")
 QT_WARNING_DISABLE_INTEL(2621)
 
-#  if defined(Q_OS_LINUX)
-#    include "minimum-linux_p.h"
+#  if defined(Q_OS_os)
+#    include "minimum-os_p.h"
 #  endif
 #  ifdef QT_ELF_NOTE_OS_TYPE
 struct ElfNoteAbiTag

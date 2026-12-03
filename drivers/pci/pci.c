@@ -9,22 +9,22 @@
  * @ref drivers. A driver with a NULL probe is one that is brought up elsewhere
  * (UHCI, from the USB kernel thread) and is only recorded here.
  */
-#include <linux/pci.h>
+#include <os/pci.h>
 
 #include <asm/io.h>
-#include <linux/log.h>
-#include <linux/string.h>
-#include <linux/pci_ids.h>
+#include <os/log.h>
+#include <os/string.h>
+#include <os/pci_ids.h>
 
-#include <linux/pci_acpi.h>
-#include <linux/pci_piix.h>
-#include <linux/pci_vga.h>
-#include <linux/pci_ac97.h>
-#include <linux/e1000.h>
-#include <linux/ahci.h>
-#include <linux/nvme.h>
-#include <linux/hda.h>
-#include <linux/virtio_gpu.h>
+#include <os/pci_acpi.h>
+#include <os/pci_piix.h>
+#include <os/pci_vga.h>
+#include <os/pci_ac97.h>
+#include <os/e1000.h>
+#include <os/ahci.h>
+#include <os/nvme.h>
+#include <os/hda.h>
+#include <os/virtio_gpu.h>
 
 #define PCI_CONFIG  0xCF8
 #define PCI_DATA    0xCFC

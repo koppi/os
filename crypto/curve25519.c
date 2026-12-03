@@ -4,7 +4,7 @@
  */
 #include <crypto/curve25519.h>
 #include <crypto/bignum256.h>
-#include <linux/string.h>
+#include <os/string.h>
 
 const uint8_t curve25519_base_u[32] = { 9 };
 

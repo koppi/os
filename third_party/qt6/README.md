@@ -49,8 +49,8 @@ Only two real Qt files are modified, both with the change marked inline
   file transitively includes hard `#error`s unless the compiler predefines
   a *recognized* OS macro. Added one `#elif defined(__KOPPIOS__)` branch
   (compiled with `-D__KOPPIOS__`) that falls through to the generic
-  `Q_OS_UNIX` path, deliberately *not* `Q_OS_LINUX` (no epoll, no `/proc`,
-  no real Linux syscalls beneath this).
+  `Q_OS_UNIX` path, deliberately *not* `Q_OS_os` (no epoll, no `/proc`,
+  no real os syscalls beneath this).
 - **`src/corelib/global/qconfig-bootstrapped.h`** — real Qt's own
   `QT_BOOTSTRAPPED` feature-flag config defines ~42 `QT_FEATURE_*` macros
   by hand; the rest of what `src/corelib/` references (~64 more, found by

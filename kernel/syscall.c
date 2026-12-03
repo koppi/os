@@ -6,30 +6,30 @@
  * value written back into the caller's saved EAX. The userspace side lives in
  * usr/lib/system_calls.c.
  */
-#include <linux/types.h>
-#include <linux/syscall.h>
+#include <os/types.h>
+#include <os/syscall.h>
 #include <asm/idt.h>
 #include <asm/exception.h>
-#include <linux/proc.h>
-#include <linux/sched.h>
-#include <linux/printf.h>
-#include <linux/kconsole.h>
-#include <linux/keyboard.h>
-#include <linux/mouse.h>
+#include <os/proc.h>
+#include <os/sched.h>
+#include <os/printf.h>
+#include <os/kconsole.h>
+#include <os/keyboard.h>
+#include <os/mouse.h>
 #include <crypto/csprng.h>
-#include <linux/vfs.h>
-#include <linux/heap.h>
-#include <linux/rtc.h>
-#include <linux/pit.h>
-#include <linux/commands.h>
-#include <linux/video.h>
-#include <linux/snd.h>
+#include <os/vfs.h>
+#include <os/heap.h>
+#include <os/rtc.h>
+#include <os/pit.h>
+#include <os/commands.h>
+#include <os/video.h>
+#include <os/snd.h>
 #include <asm/io.h>
 #include <asm/gdt.h>
-#include <linux/wm.h>
-#include <linux/gamepad.h>
-#include <linux/blk.h>
-#include <linux/string.h>
+#include <os/wm.h>
+#include <os/gamepad.h>
+#include <os/blk.h>
+#include <os/string.h>
 
 /** One past the highest valid call number. */
 #define MAX_SYSCALL 50

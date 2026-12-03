@@ -347,7 +347,7 @@ inline RetType UnrollTailLoop<0>::exec(Number, RetType returnIfExited, Functor1,
  * expensive than executing the unaligned operation directly. In addition, note
  * that the QString private data is designed so that the data is stored on
  * 16-byte boundaries if the system malloc() returns 16-byte aligned pointers
- * on its own (64-bit glibc on Linux does; 32-bit glibc on Linux returns them
+ * on its own (64-bit glibc on os does; 32-bit glibc on os returns them
  * 50% of the time), so skipping the alignment prologue is actually optimizing
  * for the common case.
  */

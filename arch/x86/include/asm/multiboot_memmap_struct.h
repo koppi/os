@@ -14,7 +14,7 @@
 
 #ifndef __ASSEMBLER__
 
-#include <linux/types.h>
+#include <os/types.h>
 
 typedef struct multiboot_memmap {
 	uint32_t size;

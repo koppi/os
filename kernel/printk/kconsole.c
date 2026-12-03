@@ -3,10 +3,10 @@
  * @brief Kernel console output sink — fans one character out to the serial
  *        console, the on-screen scroll-back log and the VGA text buffer.
  */
-#include <linux/kconsole.h>
-#include <linux/graphics.h>
-#include <linux/vga.h>
-#include <linux/video.h>
+#include <os/kconsole.h>
+#include <os/graphics.h>
+#include <os/vga.h>
+#include <os/video.h>
 
 /** The character device kernel output goes to (serial UART during boot). */
 chardev_t *kconsole;

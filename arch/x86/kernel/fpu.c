@@ -4,7 +4,7 @@
  */
 #include <asm/fpu.h>
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /**
  * @brief Turn on the x87 FPU and SSE so their instructions don't fault.

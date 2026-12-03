@@ -3,11 +3,11 @@
  * @brief QEMU / Bochs standard VGA driver: identification and Bochs DISPI
  *        mode control over the 0x01CE/0x01CF index/data ports.
  */
-#include <linux/pci.h>
-#include <linux/pci_vga.h>
+#include <os/pci.h>
+#include <os/pci_vga.h>
 
 #include <asm/io.h>
-#include <linux/log.h>
+#include <os/log.h>
 
 #define VBE_DISPI_INDEX  0x01CE
 #define VBE_DISPI_DATA   0x01CF

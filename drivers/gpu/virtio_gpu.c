@@ -10,17 +10,17 @@
  * the mem-entry list) or an identity-mapped `.bss` scratch (requests /
  * responses) -- a kernel *stack* is `vmm_map`'d and its VA is not its PA.
  */
-#include <linux/virtio_gpu.h>
+#include <os/virtio_gpu.h>
 
-#include <linux/pci.h>
+#include <os/pci.h>
 #include <asm/io.h>
-#include <linux/log.h>
-#include <linux/cmdline.h>
+#include <os/log.h>
+#include <os/cmdline.h>
 #include <asm/paging.h>
-#include <linux/kheap.h>
+#include <os/kheap.h>
 
-#include <linux/string.h>
-#include <linux/video.h>
+#include <os/string.h>
+#include <os/video.h>
 
 /* ------------------------------------------------------------------ *
  *  virtio-pci (modern) register map                                   *

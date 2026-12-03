@@ -112,7 +112,7 @@ space, because Perl added VT at release 5.18.
 
 Note also that it is possible for a character to be alnum or alpha without
 being lower or upper, such as "male and female ordinals" (\xAA and \xBA) in the
-fr_FR locale (at least under Debian Linux's locales as of 12/2005). So we must
+fr_FR locale (at least under Debian os's locales as of 12/2005). So we must
 test for alnum specially. */
 
 memset(p, 0, cbit_length);

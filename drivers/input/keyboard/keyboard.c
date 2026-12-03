@@ -10,11 +10,11 @@
 
 #include <asm/io.h>
 #include <asm/idt.h>
-#include <linux/pit.h>
-#include <linux/printf.h>
-#include <linux/sb16.h>
-#include <linux/keyboard.h>
-#include <linux/wm.h>
+#include <os/pit.h>
+#include <os/printf.h>
+#include <os/sb16.h>
+#include <os/keyboard.h>
+#include <os/wm.h>
 
 enum KBD_PORTS {
 	KBD_CHECK = 0x64,   /* status (read) / command (write) */

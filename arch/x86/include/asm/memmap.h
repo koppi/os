@@ -22,7 +22,7 @@
 
 #ifndef __ASSEMBLER__
 
-#include <linux/types.h>
+#include <os/types.h>
 
 extern e820memmap_t e820table[MEMMAP_E820_MAX_RECORDS]; /**< Parsed E820 entries. */
 extern uint8_t e820counter;                              /**< Number of valid entries. */

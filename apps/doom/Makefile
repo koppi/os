@@ -14,7 +14,7 @@ OBJCOPY = objcopy
 #                    vendoring wf_rom.h, which is 1000 lines of the same data
 DOOMCFG = -DCMAP256 \
           -DDOOMGENERIC_RESX=320 -DDOOMGENERIC_RESY=200 \
-          -DNORMALUNIX -DLINUX -DFEATURE_SOUND \
+          -DNORMALUNIX -Dos -DFEATURE_SOUND \
           -DPRINTF_ALIAS_STANDARD_FUNCTION_NAMES_SOFT=1 \
           -DOPL_WF_TABLE_RUNTIME=1 \
           '-DFILES_DIR="/rd"'

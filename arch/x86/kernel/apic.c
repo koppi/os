@@ -11,14 +11,14 @@
  * preemption tick off its LAPIC timer instead of the PIT.
  */
 #include <asm/apic.h>
-#include <linux/acpi.h>
+#include <os/acpi.h>
 #include <asm/paging.h>
 
 
-#include <linux/pit.h>
+#include <os/pit.h>
 #include <asm/percpu.h>
 
-#include <linux/log.h>
+#include <os/log.h>
 
 /* --- LAPIC MMIO register offsets (Intel SDM Vol 3A §10.4). --- */
 #define LAPIC_ID        0x20
@@ -217,7 +217,7 @@ void lapic_enable(void) {
  *  every other CPU has acknowledged. spin_lock() re-enables IF while  *
  *  waiting, so a CPU blocked on any lock still services this IPI.     *
  * ------------------------------------------------------------------ */
-#include <linux/spinlock.h>
+#include <os/spinlock.h>
 
 static volatile uint32_t tlb_va;       /* 0 => reload CR3 (flush everything) */
 static volatile int      tlb_pending;

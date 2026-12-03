@@ -6,10 +6,10 @@
  * 32, handled by pit_int in pit_asm.asm) bumps @c pit_ticks and, when
  * @c sched_on is set, calls schedule().
  */
-#include <linux/pit.h>
+#include <os/pit.h>
 #include <asm/io.h>
 #include <asm/idt.h>
-#include <linux/printf.h>
+#include <os/printf.h>
 #include <asm/percpu.h>
 
 /**

@@ -245,12 +245,12 @@ QRasterPaintEnginePrivate::QRasterPaintEnginePrivate() :
     \since 4.2
 
     \brief The QRasterPaintEngine class enables hardware acceleration
-    of painting operations in Qt for Embedded Linux.
+    of painting operations in Qt for Embedded os.
 
     Note that this functionality is only available in
-    Qt for Embedded Linux.
+    Qt for Embedded os.
 
-    In Qt for Embedded Linux, painting is a pure software
+    In Qt for Embedded os, painting is a pure software
     implementation. But starting with Qt 4.2, it is
     possible to add an accelerated graphics driver to take advantage
     of available hardware resources.
@@ -260,7 +260,7 @@ QRasterPaintEnginePrivate::QRasterPaintEnginePrivate() :
     implementing a custom paint engine accelerating the various
     painting operations. Then a custom paint device and a custom
     window surface must be implemented to make
-    Qt for Embedded Linux aware of the accelerated driver.
+    Qt for Embedded os aware of the accelerated driver.
 
     \note The QRasterPaintEngine class does not support 8-bit images.
     Instead, they need to be converted to a supported format, such as

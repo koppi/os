@@ -1500,7 +1500,7 @@ QT_END_NAMESPACE
 
 //#  define QT_SHARED_POINTER_BACKTRACE_SUPPORT
 #  ifdef QT_SHARED_POINTER_BACKTRACE_SUPPORT
-#    if defined(__GLIBC__) && (__GLIBC__ >= 2) && !defined(__UCLIBC__) && !defined(QT_LINUXBASE)
+#    if defined(__GLIBC__) && (__GLIBC__ >= 2) && !defined(__UCLIBC__) && !defined(QT_osBASE)
 #      define BACKTRACE_SUPPORTED
 #    elif defined(Q_OS_DARWIN)
 #      define BACKTRACE_SUPPORTED

@@ -3,7 +3,7 @@
  * @brief See bignum256.h.
  */
 #include <crypto/bignum256.h>
-#include <linux/string.h>
+#include <os/string.h>
 
 void u256_zero(u256 *r) { memset(r, 0, sizeof *r); }
 

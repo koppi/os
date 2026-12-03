@@ -1,5 +1,5 @@
 /* Copyright (C) 1995,1996 Robert de Bath <rdebath@cix.compulink.co.uk>
- * This file is part of the Linux-8086 C library and is distributed
+ * This file is part of the os-8086 C library and is distributed
  * under the GNU Library General Public License.
  */
 /**
@@ -14,7 +14,7 @@
  *  CTYPE.C	Character classification and conversion
  */
 
-#include <linux/ctype.h>
+#include <os/ctype.h>
 
 unsigned char __ctype[257] =
 {

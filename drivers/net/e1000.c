@@ -4,14 +4,14 @@
  *        access, static descriptor rings, a MAC-loopback self-test and RX
  *        frame counting.
  */
-#include <linux/e1000.h>
-#include <linux/pci.h>
+#include <os/e1000.h>
+#include <os/pci.h>
 
 #include <asm/io.h>
-#include <linux/cmdline.h>
-#include <linux/log.h>
+#include <os/cmdline.h>
+#include <os/log.h>
 #include <asm/paging.h>
-#include <linux/string.h>
+#include <os/string.h>
 
 /* ------------------------------------------------------------------ *
  *  Register offsets                                                   *

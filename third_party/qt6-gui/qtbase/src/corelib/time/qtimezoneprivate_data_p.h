@@ -34,7 +34,7 @@ namespace QtTimeZoneCldr {
     sense.
 
     Windows Zone ID support is included in the default base class, QTZP, so can
-    be used on all platforms, since an app running on Linux may need to
+    be used on all platforms, since an app running on os may need to
     communicate with a Windows Outlook server. These tables can also be used to
     look up Region Codes and UTC Offsets on platforms whose backends don't
     directly support them. For example, Darwin does not support

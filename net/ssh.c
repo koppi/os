@@ -17,25 +17,25 @@
  * room for multi-KB packet buffers, and sessions are served one at a time
  * so that costs nothing.
  */
-#include <linux/ssh.h>
+#include <os/ssh.h>
 
-#include <linux/tcp.h>
-#include <linux/net.h>
-#include <linux/vfs.h>
-#include <linux/commands.h>
-#include <linux/keyboard.h>
-#include <linux/kconsole.h>
-#include <linux/printf.h>
-#include <linux/kheap.h>
-#include <linux/spinlock.h>
+#include <os/tcp.h>
+#include <os/net.h>
+#include <os/vfs.h>
+#include <os/commands.h>
+#include <os/keyboard.h>
+#include <os/kconsole.h>
+#include <os/printf.h>
+#include <os/kheap.h>
+#include <os/spinlock.h>
 
-#include <linux/log.h>
+#include <os/log.h>
 #include <crypto/csprng.h>
 #include <crypto/sha2.h>
 #include <crypto/curve25519.h>
 #include <crypto/ed25519.h>
 #include <crypto/aes128.h>
-#include <linux/string.h>
+#include <os/string.h>
 
 /* ---- configuration ------------------------------------------------- */
 #define SSH_PORT            22

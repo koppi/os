@@ -5,16 +5,16 @@
  *
  * Runs entirely on the `net` thread. A single query is in flight at a time.
  */
-#include <linux/ntp.h>
-#include <linux/net.h>
-#include <linux/dns.h>
-#include <linux/rtc.h>
+#include <os/ntp.h>
+#include <os/net.h>
+#include <os/dns.h>
+#include <os/rtc.h>
 
 #include <asm/io.h>
-#include <linux/log.h>
+#include <os/log.h>
 
-#include <linux/printf.h>
-#include <linux/string.h>
+#include <os/printf.h>
+#include <os/string.h>
 
 #define NTP_PORT        123
 #define NTP_LOCAL_PORT  50123

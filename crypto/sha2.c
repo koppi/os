@@ -3,7 +3,7 @@
  * @brief SHA-256 / SHA-512 (FIPS 180-4) and HMAC-SHA-256 (RFC 2104).
  */
 #include <crypto/sha2.h>
-#include <linux/string.h>
+#include <os/string.h>
 
 /* ==================================================================== *
  *  SHA-256                                                              *

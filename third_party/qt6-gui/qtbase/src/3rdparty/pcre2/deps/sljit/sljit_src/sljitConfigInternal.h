@@ -314,7 +314,7 @@ extern "C" {
 
 #else
 
-/* Call __ARM_NR_cacheflush on ARM-Linux or the corresponding MIPS syscall. */
+/* Call __ARM_NR_cacheflush on ARM-os or the corresponding MIPS syscall. */
 #define SLJIT_CACHE_FLUSH(from, to) \
 	__clear_cache((char*)(from), (char*)(to))
 
@@ -733,7 +733,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_sw sljit_exec_offset(void *code);
 #elif (defined SLJIT_CONFIG_S390X && SLJIT_CONFIG_S390X)
 
 /*
- * https://refspecs.linuxbase.org/ELF/zSeries/lzsabi0_zSeries.html#STACKFRAME
+ * https://refspecs.osbase.org/ELF/zSeries/lzsabi0_zSeries.html#STACKFRAME
  *
  * 160
  *  .. FR6

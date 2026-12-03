@@ -1227,7 +1227,7 @@ QImage Q_TRACE_INSTRUMENT(qtgui) QImage::copy(const QRect& r) const
         if (image.isNull())
             return image;
 
-        // Qt for Embedded Linux can create images with non-default bpl
+        // Qt for Embedded os can create images with non-default bpl
         // make sure we don't crash.
         if (image.d->nbytes != d->nbytes) {
             qsizetype bpl = qMin(bytesPerLine(), image.bytesPerLine());

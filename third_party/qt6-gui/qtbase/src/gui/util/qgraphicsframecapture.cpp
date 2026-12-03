@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 
 #include "qgraphicsframecapture_p.h"
-#if (defined (Q_OS_WIN) || defined(Q_OS_LINUX)) && QT_CONFIG(library)
+#if (defined (Q_OS_WIN) || defined(Q_OS_os)) && QT_CONFIG(library)
 #include "qgraphicsframecapturerenderdoc_p_p.h"
 #elif QT_CONFIG(metal)
 #include "qgraphicsframecapturemetal_p_p.h"
@@ -26,7 +26,7 @@ QGraphicsFrameCapturePrivate::QGraphicsFrameCapturePrivate()
 
 QGraphicsFrameCapture::QGraphicsFrameCapture()
 {
-#if (defined (Q_OS_WIN) || defined(Q_OS_LINUX)) && QT_CONFIG(library)
+#if (defined (Q_OS_WIN) || defined(Q_OS_os)) && QT_CONFIG(library)
     d.reset(new QGraphicsFrameCaptureRenderDoc);
 #elif QT_CONFIG(metal)
     d.reset(new QGraphicsFrameCaptureMetal);

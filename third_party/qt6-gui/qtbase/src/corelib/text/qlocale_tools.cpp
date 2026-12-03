@@ -24,7 +24,7 @@
 #include <limits>
 #include <charconv>
 
-#if defined(Q_OS_LINUX) && !defined(__UCLIBC__)
+#if defined(Q_OS_os) && !defined(__UCLIBC__)
 #    include <fenv.h>
 #endif
 

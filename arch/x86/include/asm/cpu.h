@@ -4,7 +4,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /**
  * @brief Read the CPU time-stamp counter.

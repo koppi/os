@@ -1,6 +1,6 @@
 /**
  * @file coreutils.c
- * @brief A busybox-style toolbox of coreutils / util-linux commands for the
+ * @brief A busybox-style toolbox of coreutils / util-os commands for the
  *        kernel debug console.
  *
  * @ref console_exec (commands.c) tries its handful of "native" built-ins first
@@ -20,26 +20,26 @@
  *     that classically read stdin (grep, sort, tr, ...) take a file argument.
  */
 
-#include <linux/string.h>
-#include <linux/printf.h>
-#include <linux/types.h>
-#include <linux/vfs.h>
-#include <linux/mm.h>
-#include <linux/kheap.h>
-#include <linux/sched.h>
-#include <linux/pit.h>
-#include <linux/rtc.h>
-#include <linux/keyboard.h>
+#include <os/string.h>
+#include <os/printf.h>
+#include <os/types.h>
+#include <os/vfs.h>
+#include <os/mm.h>
+#include <os/kheap.h>
+#include <os/sched.h>
+#include <os/pit.h>
+#include <os/rtc.h>
+#include <os/keyboard.h>
 #include <crypto/sha2.h>
 #include <asm/io.h>
-#include <linux/acpi.h>
+#include <os/acpi.h>
 
-#include <linux/net.h>
-#include <linux/tcp.h>
-#include <linux/dns.h>
-#include <linux/ver.h>
-#include <linux/log.h>
-#include <linux/commands.h>
+#include <os/net.h>
+#include <os/tcp.h>
+#include <os/dns.h>
+#include <os/ver.h>
+#include <os/log.h>
+#include <os/commands.h>
 
 
 /* ------------------------------------------------------------------ output -- */

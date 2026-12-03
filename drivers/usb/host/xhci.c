@@ -18,20 +18,20 @@
  * cache-disabled and shared into every address space (the USB thread is a
  * kernel thread, but keeping it uniform with AHCI costs nothing).
  */
-#include <linux/xhci.h>
+#include <os/xhci.h>
 
-#include <linux/pci.h>
-#include <linux/usb.h>
-#include <linux/usb_hid.h>
-#include <linux/gamepad.h>
-#include <linux/bcm5974.h>
+#include <os/pci.h>
+#include <os/usb.h>
+#include <os/usb_hid.h>
+#include <os/gamepad.h>
+#include <os/bcm5974.h>
 
-#include <linux/mm.h>
+#include <os/mm.h>
 #include <asm/paging.h>
-#include <linux/pit.h>
-#include <linux/cmdline.h>
-#include <linux/string.h>
-#include <linux/log.h>
+#include <os/pit.h>
+#include <os/cmdline.h>
+#include <os/string.h>
+#include <os/log.h>
 
 /* ------------------------------------------------------------------ *
  *  Register offsets                                                   *
@@ -350,7 +350,7 @@ static int get_hid_report_descriptor(int idx, uint8_t iface, void *buf, int len)
  * ------------------------------------------------------------------ */
 /* The internal keyboard + trackpad of a MacBook Air 6,x (2013) is a single
  * composite USB HID device ("Apple Internal Keyboard / Trackpad", widekeys
- * "wellspring 8", Linux bcm5974). Interface 0 is a boot keyboard; interface 1
+ * "wellspring 8", os bcm5974). Interface 0 is a boot keyboard; interface 1
  * is the BCM5974 multi-touch trackpad which needs its own endpoint and its own
  * report handler, and must NOT be switched to the HID boot protocol. */
 #define APPLE_VENDOR       0x05ac
@@ -668,7 +668,7 @@ static int enumerate_port(int port) {
                 if (is_apple_trackpad && iproto == HID_PROTOCOL_MOUSE &&
                     !found_trackpad) {
                     /* On the topcase the trackpad advertises itself as a mouse
-                     * — Linux matches bcm5974 on HID class + protocol 2 — and
+                     * — os matches bcm5974 on HID class + protocol 2 — and
                      * may or may not also claim the boot subclass. Claim it for
                      * the BCM5974 path either way, rather than letting the boot
                      * branch below put it into boot protocol. */
@@ -735,7 +735,7 @@ static int enumerate_port(int port) {
                      * looks dead. Hard-coding 64 here did exactly that.
                      *
                      * No mode switch is sent: TYPE3 comes up in multi-touch
-                     * already (Linux bcm5974_wellspring_mode() returns early
+                     * already (os bcm5974_wellspring_mode() returns early
                      * for it), and the malformed class request that used to be
                      * issued here could only stall endpoint 0. */
                     configure_iep(idx, slot_id, psi, port, current_iface, 3,
@@ -967,7 +967,7 @@ int xhci_init(void) {
     return 1;
 }
 
-#include <linux/bcm5974.h>
+#include <os/bcm5974.h>
 
 /* ------------------------------------------------------------------ *
  *  Unplug                                                             *

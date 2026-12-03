@@ -11,16 +11,16 @@
  */
 
 
-#include <linux/string.h>
-#include <linux/printf.h>
-#include <linux/proc.h>
+#include <os/string.h>
+#include <os/printf.h>
+#include <os/proc.h>
 #include <asm/percpu.h>
 #include <asm/apic.h>
-#include <linux/spinlock.h>
-#include <linux/log.h>
-#include <linux/initrd.h>
-#include <linux/bfb.h>
-#include <linux/bootdiag.h>
+#include <os/spinlock.h>
+#include <os/log.h>
+#include <os/initrd.h>
+#include <os/bfb.h>
+#include <os/bootdiag.h>
 
 /*
  * The identity-mapped low region, [0, KERNEL_SPACE_END). Everything here is

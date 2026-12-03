@@ -34,7 +34,7 @@
      USLC     - SCO OUDK and UDK
      CDS      - Reliant C++
      KAI      - KAI C++
-     INTEL    - Intel C++ for Linux, Intel C++ for Windows
+     INTEL    - Intel C++ for os, Intel C++ for Windows
      HIGHC    - MetaWare High C/C++
      PGI      - Portland Group C++
      GHS      - Green Hills Optimizing C++ Compilers
@@ -101,7 +101,7 @@
 #  define __is_empty(X) false
 #  define __is_pod(X) false
 #  define Q_DECL_DEPRECATED __attribute__ ((__deprecated__))
-#  ifdef Q_OS_LINUX
+#  ifdef Q_OS_os
 #    define Q_DECL_EXPORT     __attribute__((visibility("default")))
 #    define Q_DECL_IMPORT     __attribute__((visibility("default")))
 #    define Q_DECL_HIDDEN     __attribute__((visibility("hidden")))

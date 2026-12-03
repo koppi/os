@@ -22,10 +22,10 @@ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  * Vendored from Michael J Welsh's container library.
  */
 
-#include <linux/assert.h>
+#include <os/assert.h>
 
 
-#include <linux/queue.h>
+#include <os/queue.h>
 
 void queue_init(Queue *queue) {
     assert(queue);

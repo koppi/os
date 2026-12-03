@@ -749,7 +749,7 @@ QWidget *QApplication::widgetAt(const QPoint &p)
 
     if (window->testAttribute(Qt::WA_TransparentForMouseEvents)) {
         //shoot a hole in the widget and try once again,
-        //suboptimal on Qt for Embedded Linux where we do
+        //suboptimal on Qt for Embedded os where we do
         //know the stacking order of the toplevels.
         int x = p.x();
         int y = p.y();
@@ -3416,7 +3416,7 @@ void QApplicationPrivate::openPopup(QWidget *popup)
 /*!
     Sets the kind of focus navigation Qt should use to \a mode.
 
-    This feature is available in Qt for Embedded Linux only.
+    This feature is available in Qt for Embedded os only.
 
     \since 4.6
 */
@@ -3428,7 +3428,7 @@ void QApplication::setNavigationMode(Qt::NavigationMode mode)
 /*!
     Returns what kind of focus navigation Qt is using.
 
-    This feature is available in Qt for Embedded Linux only.
+    This feature is available in Qt for Embedded os only.
 
     \since 4.6
 */
@@ -3447,7 +3447,7 @@ Qt::NavigationMode QApplication::navigationMode()
     default), then the alert is shown indefinitely until the window becomes
     active again.
 
-    Currently this function does nothing on Qt for Embedded Linux.
+    Currently this function does nothing on Qt for Embedded os.
 
     On \macos, this works more at the application level and will cause the
     application icon to bounce in the dock.
@@ -3639,7 +3639,7 @@ bool QApplication::isEffectEnabled(Qt::UIEffect effect)
     \fn void QApplication::beep()
 
     Sounds the bell, using the default volume and sound. The function is \e not
-    available in Qt for Embedded Linux.
+    available in Qt for Embedded os.
 */
 void QApplication::beep()
 {

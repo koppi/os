@@ -4,10 +4,10 @@
  *        module command-line helpers.
  */
 #include <asm/multiboot.h>
-#include <linux/bfb.h>
-#include <linux/initrd.h>
-#include <linux/cmdline.h>
-#include <linux/string.h>
+#include <os/bfb.h>
+#include <os/initrd.h>
+#include <os/cmdline.h>
+#include <os/string.h>
 #include <asm/paging.h>
 
 

@@ -2664,9 +2664,9 @@ Q_IMPL_POINTER_EVENT(QTabletEvent)
 
     Values for the same device may vary from OS to OS.
 
-    Later versions of the Wacom driver for Linux will now report
+    Later versions of the Wacom driver for os will now report
     the ID information. If you have a tablet that supports unique ID
-    and are not getting the information on Linux, consider upgrading
+    and are not getting the information on os, consider upgrading
     your driver.
 
     As of Qt 4.2, the unique ID is the same regardless of the orientation

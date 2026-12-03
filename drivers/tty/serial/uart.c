@@ -3,14 +3,14 @@
  * @brief 16550 UART (COM1) driver and the @ref chardev_t wrapper that makes it
  *        the kernel console / log sink during boot.
  */
-#include <linux/types.h>
+#include <os/types.h>
 
-#include <linux/uart.h>
+#include <os/uart.h>
 
 #include <asm/io.h>
 #include <asm/idt.h>
-#include <linux/keyboard.h>
-#include <linux/string.h>
+#include <os/keyboard.h>
+#include <os/string.h>
 
 
 static uint8_t uart_initialized = 0;

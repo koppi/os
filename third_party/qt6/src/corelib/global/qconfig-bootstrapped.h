@@ -50,7 +50,7 @@
 #define QT_FEATURE_dup3 -1
 #define QT_FEATURE_easingcurve -1
 #define QT_FEATURE_etw -1
-#if defined(__linux__) || defined(__GLIBC__)
+#if defined(__os__) || defined(__GLIBC__)
 #define QT_FEATURE_getauxval (__has_include(<sys/auxv.h>) ? 1 : -1)
 #else
 #define QT_FEATURE_getauxval -1
@@ -67,7 +67,7 @@
 #define QT_FEATURE_future -1
 #define QT_FEATURE_itemmodel -1
 #define QT_FEATURE_library -1
-#ifdef __linux__
+#ifdef __os__
 # define QT_FEATURE_linkat 1
 #else
 # define QT_FEATURE_linkat -1

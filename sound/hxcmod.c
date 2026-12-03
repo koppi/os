@@ -59,7 +59,7 @@
  * Vendored from the HxCModPlayer project. Driven by sb16.c / hda.c, which hand
  * it a buffer to fill each time the sound card finishes a half of its DMA ring.
  */
-#include <linux/hxcmod.h>
+#include <os/hxcmod.h>
 
 ///////////////////////////////////////////////////////////////////////////////////
 

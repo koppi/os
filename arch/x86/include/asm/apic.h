@@ -9,7 +9,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /** Global LAPIC base, exposed for the asm EOI in smp_asm.asm. */
 extern uint32_t lapic_base;

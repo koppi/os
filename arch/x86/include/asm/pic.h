@@ -7,7 +7,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /** @name Master PIC IRQ lines */
 ///@{

@@ -11,9 +11,9 @@
  * status-change interrupt endpoint is left unused, in keeping with the rest of
  * this polled stack.
  */
-#include <linux/usb_hub.h>
-#include <linux/log.h>
-#include <linux/string.h>
+#include <os/usb_hub.h>
+#include <os/log.h>
+#include <os/string.h>
 #include <asm/io.h>
 
 #define MAX_HUBS        4   /**< Concurrently tracked hubs (>= MAX_HUB_DEPTH). */

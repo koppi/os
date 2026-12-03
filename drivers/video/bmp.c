@@ -3,11 +3,11 @@
  * @brief Minimal BMP loader — reads the header, validates it, and copies the
  *        whole file into a kmalloc'd buffer with @c data pointing at the pixels.
  */
-#include <linux/bmp.h>
-#include <linux/vfs.h>
-#include <linux/kheap.h>
-#include <linux/printf.h>
-#include <linux/string.h>
+#include <os/bmp.h>
+#include <os/vfs.h>
+#include <os/kheap.h>
+#include <os/printf.h>
+#include <os/string.h>
 
 /** @brief Load @p filename via the VFS. @return The image, or NULL on error. */
 bmp_image_t* bmp_image_from_file(char* filename) {

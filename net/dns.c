@@ -5,15 +5,15 @@
  *
  * Runs entirely on the `net` thread. A single query is in flight at a time.
  */
-#include <linux/dns.h>
-#include <linux/net.h>
+#include <os/dns.h>
+#include <os/net.h>
 
 #include <asm/io.h>
-#include <linux/log.h>
-#include <linux/pit.h>
-#include <linux/printf.h>
-#include <linux/rand.h>
-#include <linux/string.h>
+#include <os/log.h>
+#include <os/pit.h>
+#include <os/printf.h>
+#include <os/rand.h>
+#include <os/string.h>
 
 #define DNS_PORT      53
 #define DNS_LOCALPORT 50000

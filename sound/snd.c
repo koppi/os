@@ -2,11 +2,11 @@
  * @file snd.c
  * @brief The ring-3 PCM ring described in snd.h.
  */
-#include <linux/snd.h>
-#include <linux/sb16.h>
-#include <linux/hda.h>
-#include <linux/string.h>
-#include <linux/log.h>
+#include <os/snd.h>
+#include <os/sb16.h>
+#include <os/hda.h>
+#include <os/string.h>
+#include <os/log.h>
 
 /*
  * The ring size *is* the latency budget. A client fills whatever

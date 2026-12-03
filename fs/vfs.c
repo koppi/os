@@ -7,17 +7,17 @@
  */
 //#include <console.h>
 //#include <hal/hal.h>
-#include <linux/string.h>
-#include <linux/vfs.h>
-#include <linux/fat.h>
-#include <linux/device.h>
-#include <linux/sched.h>
-#include <linux/pit.h>
-#include <linux/printf.h>
-#include <linux/kheap.h>
-#include <linux/spinlock.h>
-#include <linux/nfs.h>
-#include <linux/log.h>
+#include <os/string.h>
+#include <os/vfs.h>
+#include <os/fat.h>
+#include <os/device.h>
+#include <os/sched.h>
+#include <os/pit.h>
+#include <os/printf.h>
+#include <os/kheap.h>
+#include <os/spinlock.h>
+#include <os/nfs.h>
+#include <os/log.h>
 
 static filesystem *devs[MAX_DEVICES];
 

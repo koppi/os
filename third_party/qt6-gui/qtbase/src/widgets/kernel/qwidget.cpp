@@ -247,7 +247,7 @@ QPointer<QWidget> QWidgetPrivate::editingWidget;
 /*!
     Returns \c true if this widget currently has edit focus; otherwise false.
 
-    This feature is only available in Qt for Embedded Linux.
+    This feature is only available in Qt for Embedded os.
 
     \sa setEditFocus(), QApplication::navigationMode()
 */
@@ -267,7 +267,7 @@ bool QWidget::hasEditFocus() const
     normally; otherwise, Qt::Key_Up and Qt::Key_Down are used to
     change focus.
 
-    This feature is only available in Qt for Embedded Linux.
+    This feature is only available in Qt for Embedded os.
 
     \sa hasEditFocus(), QApplication::navigationMode()
 */
@@ -11603,7 +11603,7 @@ bool QWidget::testAttribute_helper(Qt::WidgetAttribute attribute) const
 
   By default the value of this property is 1.0.
 
-  This feature is available on Embedded Linux, \macos, Windows,
+  This feature is available on Embedded os, \macos, Windows,
   and X11 platforms that support the Composite extension.
 
   \note On X11 you need to have a composite manager running,

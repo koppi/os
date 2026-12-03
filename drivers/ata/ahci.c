@@ -8,17 +8,17 @@
  * live in identity-mapped .bss so their virtual address is their physical
  * address; the HBA MMIO (ABAR / BAR5) is mapped 1:1 cache-disabled.
  */
-#include <linux/ahci.h>
+#include <os/ahci.h>
 
-#include <linux/pci.h>
-#include <linux/device.h>
-#include <linux/fat.h>
+#include <os/pci.h>
+#include <os/device.h>
+#include <os/fat.h>
 
 #include <asm/paging.h>
-#include <linux/string.h>
-#include <linux/cmdline.h>
-#include <linux/log.h>
-#include <linux/pit.h>
+#include <os/string.h>
+#include <os/cmdline.h>
+#include <os/log.h>
+#include <os/pit.h>
 
 /* ------------------------------------------------------------------ *
  *  HBA / port register layout (AHCI spec 1.3.1)                       *

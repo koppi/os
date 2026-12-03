@@ -6,7 +6,7 @@
 #include <asm/exception.h>
 
 #include <asm/smp_asm.h>
-#include <linux/string.h> // for memset
+#include <os/string.h> // for memset
 
 #include <asm/io.h>
 

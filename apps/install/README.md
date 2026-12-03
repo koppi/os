@@ -70,7 +70,7 @@ device name, because the firmware may number the disks differently next boot.
 | file | |
 | --- | --- |
 | `engine.c`, `engine.h` | all the work: GPT, FAT16, the GRUB patch points, the copy, the read-back. Knows nothing about the kernel or the screen; sector devices are tables of functions |
-| `sys.c`, `sys.h` | the ring-3 side of those: the block syscalls ([`blk.h`](../../include/linux/blk.h)), randomness, reboot |
+| `sys.c`, `sys.h` | the ring-3 side of those: the block syscalls ([`blk.h`](../../include/os/blk.h)), randomness, reboot |
 | `main.c` | the wizard |
 | `host.c` | the same engine on the build machine, over image files: `tools/testing/install-host-test.sh` |
 

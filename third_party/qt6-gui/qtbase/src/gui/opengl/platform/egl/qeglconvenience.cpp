@@ -5,7 +5,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtGui/qopenglcontext.h>
 
-#ifdef Q_OS_LINUX
+#ifdef Q_OS_os
 #include <sys/ioctl.h>
 #include <linux/fb.h>
 #endif
@@ -436,7 +436,7 @@ void q_printEglConfig(EGLDisplay display, EGLConfig config)
 
 QSizeF q_physicalScreenSizeFromFb(int framebufferDevice, const QSize &screenSize)
 {
-#ifndef Q_OS_LINUX
+#ifndef Q_OS_os
     Q_UNUSED(framebufferDevice);
 #endif
     const int defaultPhysicalDpi = 100;
@@ -456,7 +456,7 @@ QSizeF q_physicalScreenSizeFromFb(int framebufferDevice, const QSize &screenSize
         int w = -1;
         int h = -1;
         QSize screenResolution;
-#ifdef Q_OS_LINUX
+#ifdef Q_OS_os
         struct fb_var_screeninfo vinfo;
 
         if (framebufferDevice != -1) {
@@ -489,7 +489,7 @@ QSizeF q_physicalScreenSizeFromFb(int framebufferDevice, const QSize &screenSize
 
 QSize q_screenSizeFromFb(int framebufferDevice)
 {
-#ifndef Q_OS_LINUX
+#ifndef Q_OS_os
     Q_UNUSED(framebufferDevice);
 #endif
     const int defaultWidth = 800;
@@ -506,7 +506,7 @@ QSize q_screenSizeFromFb(int framebufferDevice)
             return size;
         }
 
-#ifdef Q_OS_LINUX
+#ifdef Q_OS_os
         struct fb_var_screeninfo vinfo;
         int xres = -1;
         int yres = -1;
@@ -533,14 +533,14 @@ QSize q_screenSizeFromFb(int framebufferDevice)
 
 int q_screenDepthFromFb(int framebufferDevice)
 {
-#ifndef Q_OS_LINUX
+#ifndef Q_OS_os
     Q_UNUSED(framebufferDevice);
 #endif
     const int defaultDepth = 32;
     static int depth = qEnvironmentVariableIntValue("QT_QPA_EGLFS_DEPTH");
 
     if (depth == 0) {
-#ifdef Q_OS_LINUX
+#ifdef Q_OS_os
         struct fb_var_screeninfo vinfo;
 
         if (framebufferDevice != -1) {
@@ -562,13 +562,13 @@ int q_screenDepthFromFb(int framebufferDevice)
 
 qreal q_refreshRateFromFb(int framebufferDevice)
 {
-#ifndef Q_OS_LINUX
+#ifndef Q_OS_os
     Q_UNUSED(framebufferDevice);
 #endif
 
     static qreal rate = 0;
 
-#ifdef Q_OS_LINUX
+#ifdef Q_OS_os
     if (rate == 0) {
         if (framebufferDevice != -1) {
             struct fb_var_screeninfo vinfo;

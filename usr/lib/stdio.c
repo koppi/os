@@ -16,7 +16,7 @@
 
 #include <lib/stdio.h>
 #include <lib/stdlib.h>
-#include <linux/types.h>
+#include <os/types.h>
 #include <lib/string.h>
 #include <lib/system_calls.h>
 

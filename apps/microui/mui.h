@@ -26,7 +26,7 @@
  */
 #pragma once
 
-#include "../../include/linux/microui.h"
+#include "../../include/os/microui.h"
 
 /**
  * @name The surface

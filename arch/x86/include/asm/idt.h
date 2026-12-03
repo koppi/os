@@ -4,7 +4,7 @@
  */
 #pragma once
 
-#include <linux/types.h>
+#include <os/types.h>
 
 /** Number of IDT entries (full 0-255 vector space). */
 #define NUM_INTERRUPTS (256)

@@ -14,19 +14,19 @@
 #                           input pump and the frame loop
 #   ../doom/shim/printf.c   the vendored freestanding printf. The kernel's own
 #                           lib/printf.c cannot be reused here: it takes con_lock
-#                           (linux/spinlock.h) around every line, which is a
+#                           (os/spinlock.h) around every line, which is a
 #                           kernel-only facility. Doom's copy is the same
 #                           upstream, built for ring 3 already.
 #   ../../usr/lib/string.o      memset/memcpy/strlen for both of the above
 #
 # Include paths, in order, and why each is needed: microui.c includes
-# <asm/io.h>, <linux/stdlib.h> and <linux/printf.h>, which ../microui/shim stands in
-# for (the kernel's versions are for ring 0), and <linux/string.h>, which is the
+# <asm/io.h>, <os/stdlib.h> and <os/printf.h>, which ../microui/shim stands in
+# for (the kernel's versions are for ring 0), and <os/string.h>, which is the
 # kernel's own (../../include) -- its declarations are the userland's too.
-# <linux/printf.h> in the shim is the one whose declarations match the printf.c
+# <os/printf.h> in the shim is the one whose declarations match the printf.c
 # compiled in here. ../../usr/include/lib (unprefixed, for <stdlib.h> and friends)
 # and ../../usr/include (<lib/string.h>) are the userland C library's headers;
-# the kernel's headers are only ever reached through their <linux/...> names.
+# the kernel's headers are only ever reached through their <os/...> names.
 
 CC = gcc
 LD = ld
@@ -69,8 +69,8 @@ $(APP): $(OBJ) $(MUI_OBJ) $(APP).lds
 # which is already in the tree (lib/fonts/) and is what the kernel console draws with, so
 # baking it here would be a second copy of the same glyphs that could drift.
 # mkfont runs on the build machine -- -m32 because it parses the font through
-# the kernel's <linux/types.h> (see mkfont.c).
-$(MUI)/mkfont: $(MUI)/mkfont.c ../../include/linux/ssfn.h
+# the kernel's <os/types.h> (see mkfont.c).
+$(MUI)/mkfont: $(MUI)/mkfont.c ../../include/os/ssfn.h
 	@gcc -m32 -O1 -Wall -Wextra -I $(MUI)/hostinc -o $@ $<
 
 # Via a temporary: two apps share this one generated header, and a half-written
@@ -78,10 +78,10 @@ $(MUI)/mkfont: $(MUI)/mkfont.c ../../include/linux/ssfn.h
 $(MUI)/mui_font.h: $(MUI)/mkfont ../../lib/fonts/unifont.sfn
 	@$(MUI)/mkfont ../../lib/fonts/unifont.sfn $@.tmp && mv -f $@.tmp $@
 
-mui.o: $(MUI)/mui.c $(MUI)/mui.h $(MUI)/mui_font.h ../../include/linux/microui.h
+mui.o: $(MUI)/mui.c $(MUI)/mui.h $(MUI)/mui_font.h ../../include/os/microui.h
 	@$(CC) $(CFLAGS) -c $< -o $@
 
-microui.o: ../../lib/microui.c ../../include/linux/microui.h
+microui.o: ../../lib/microui.c ../../include/os/microui.h
 	@$(CC) $(MUFLAGS) -c $< -o $@
 
 printf.o: ../doom/shim/printf.c

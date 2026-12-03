@@ -426,9 +426,9 @@ static int HB_UNUSED _hb_errno = 0;
 /* atexit() is only safe to be called from shared libraries on certain
  * platforms.  Whitelist.
  * https://bugs.freedesktop.org/show_bug.cgi?id=82246 */
-#  if defined(__linux) && defined(__GLIBC_PREREQ)
+#  if defined(__os) && defined(__GLIBC_PREREQ)
 #    if __GLIBC_PREREQ(2,3)
-/* From atexit() manpage, it's safe with glibc 2.2.3 on Linux. */
+/* From atexit() manpage, it's safe with glibc 2.2.3 on os. */
 #      define HB_USE_ATEXIT 1
 #    endif
 #  elif defined(_MSC_VER) || defined(__MINGW32__)

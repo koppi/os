@@ -3,9 +3,9 @@
  * @brief USB game controllers: HID report-descriptor parser and report decoder.
  * @see gamepad.h
  */
-#include <linux/gamepad.h>
-#include <linux/log.h>
-#include <linux/string.h>
+#include <os/gamepad.h>
+#include <os/log.h>
+#include <os/string.h>
 
 /** Fields a pad's reports can hold that this driver reads. A pad has a dozen
  *  to forty (buttons are one field each); the rest of the descriptor -- vendor
@@ -296,7 +296,7 @@ static int parse_descriptor(pad_t *p, const uint8_t *d, int len) {
             switch(tag) {
                 case 0:  ps.g.usage_page = (uint16_t) item_unsigned(data, size); break;
                 case 1:  ps.g.lmin = item_signed(data, size); break;
-                case 2:  /* Linux's rule: the maximum is unsigned unless the
+                case 2:  /* os's rule: the maximum is unsigned unless the
                           * minimum is negative, so 0..255 in one byte is not
                           * read as 0..-1. */
                          ps.g.lmax = ps.g.lmin < 0 ? item_signed(data, size)

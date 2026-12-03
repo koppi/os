@@ -6,10 +6,10 @@
  */
 
 
-#include <linux/vfs.h>
-#include <linux/string.h>
-#include <linux/elf.h>
-#include <linux/printf.h>
+#include <os/vfs.h>
+#include <os/string.h>
+#include <os/elf.h>
+#include <os/printf.h>
 
 /**
  * The ELF staging window: the kernel directory own scratch area for the

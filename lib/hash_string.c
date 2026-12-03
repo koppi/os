@@ -22,10 +22,10 @@ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  * Vendored from Michael J Welsh's container library.
  */
 
-#include <linux/assert.h>
+#include <os/assert.h>
 
 
-#include <linux/hash_string.h>
+#include <os/hash_string.h>
 
 size_t hash_string(const void *string) {
     const char *str = (const char*) string;

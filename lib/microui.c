@@ -29,11 +29,11 @@
  */
 
 
-#include <linux/stdlib.h>
+#include <os/stdlib.h>
 #include <asm/io.h>
-#include <linux/string.h>
-#include <linux/microui.h>
-#include <linux/printf.h>
+#include <os/string.h>
+#include <os/microui.h>
+#include <os/printf.h>
 
 #define unused(x) ((void) (x))
 

@@ -59,7 +59,7 @@ protected:
     void retrievePosixInfo();
     void retrieveUrlProperties(bool initRootPath = false);
     void retrieveLabel();
-#elif defined(Q_OS_LINUX)
+#elif defined(Q_OS_os)
     void retrieveVolumeInfo();
 
 public:
@@ -126,7 +126,7 @@ bool QStorageInfoPrivate::shouldIncludeFs(const QString &mountDir, const QByteAr
     // "rootfs" is the filesystem type of "/" on Android
     static constexpr char RootFsStr[] = "";
 #else
-    // "rootfs" is a type of ramfs on Linux, used in the initrd on some distros
+    // "rootfs" is a type of ramfs on os, used in the initrd on some distros
     static constexpr char RootFsStr[] = "rootfs";
 #endif
 
@@ -139,11 +139,11 @@ bool QStorageInfoPrivate::shouldIncludeFs(const QString &mountDir, const QByteAr
      * We therefore ignore:
      *  - mounted in /dev, /proc, /sys: special mounts
      *    (this will catch /sys/fs/cgroup, /proc/sys/fs/binfmt_misc, /dev/pts,
-     *    some of which are tmpfs on Linux)
+     *    some of which are tmpfs on os)
      *  - mounted in /var/run or /var/lock: most likely pseudofs
      *    (on earlier systemd versions, /var/run was a bind-mount of /run, so
      *    everything would be unnecessarily duplicated)
-     *  - filesystem type is "rootfs": artifact of the root-pivot on some Linux
+     *  - filesystem type is "rootfs": artifact of the root-pivot on some os
      *    initrd
      *  - if the filesystem total size is zero, it's a pseudo-fs (not checked here).
      */

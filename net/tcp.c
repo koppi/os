@@ -6,13 +6,13 @@
  * All blocking calls pump the RX ring and the retransmit timer themselves via
  * @ref net_poll, so they must run on the `net` thread.
  */
-#include <linux/tcp.h>
-#include <linux/net.h>
+#include <os/tcp.h>
+#include <os/net.h>
 
 #include <asm/io.h>
-#include <linux/pit.h>
-#include <linux/printf.h>
-#include <linux/string.h>
+#include <os/pit.h>
+#include <os/printf.h>
+#include <os/string.h>
 #include <asm/cpu.h>
 
 #define IPPROTO_TCP  6

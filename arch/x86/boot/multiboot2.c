@@ -3,19 +3,19 @@
  * @brief Multiboot 2 tag walker: extracts basic memory info, the E820 memory
  *        map and the framebuffer parameters handed over by GRUB.
  */
-#include <linux/types.h>
-#include <linux/stddef.h>
+#include <os/types.h>
+#include <os/stddef.h>
 
 #include <asm/multiboot2.h>
-#include <linux/align.h>
+#include <os/align.h>
 
-#include <linux/log.h>
+#include <os/log.h>
 
 
-#include <linux/bfb.h>
-#include <linux/initrd.h>
-#include <linux/cmdline.h>
-#include <linux/string.h>
+#include <os/bfb.h>
+#include <os/initrd.h>
+#include <os/cmdline.h>
+#include <os/string.h>
 #include <asm/paging.h>
 
 /** Multiboot 2 tags are padded to an 8-byte boundary. */

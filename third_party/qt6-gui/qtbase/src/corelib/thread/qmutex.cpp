@@ -592,7 +592,7 @@ void QRecursiveMutex::unlock() noexcept
 */
 
 /*
- * QBasicMutex implementation with futexes (Linux, Windows 10)
+ * QBasicMutex implementation with futexes (os, Windows 10)
  *
  * QBasicMutex contains one pointer value, which can contain one of four
  * different values:

@@ -3,7 +3,7 @@
  * @brief PC-speaker tones: PIT channel 2 in square-wave mode gated to the
  *        speaker via port 0x61.
  */
-#include <linux/pcspk.h>
+#include <os/pcspk.h>
 
 #include <asm/io.h>
 

@@ -3,14 +3,14 @@
  * @brief PIO-mode ATA/IDE disk driver: IDENTIFY-based drive detection and
  *        polled 512-byte sector reads, registered with the VFS as "hd{a,b,..}".
  */
-#include <linux/ata.h>
+#include <os/ata.h>
 
-#include <linux/device.h>
-#include <linux/string.h>
-#include <linux/fat.h>
+#include <os/device.h>
+#include <os/string.h>
+#include <os/fat.h>
 #include <asm/idt.h>
 #include <asm/io.h>
-#include <linux/log.h>
+#include <os/log.h>
 
 static ata_drives_t ata_info;
 uint8_t ata_irq_done = 0;

@@ -8,10 +8,10 @@
  * (@ref pmm_init_reg) and finally reserving the low identity region
  * (@ref pmm_init2).
  */
-#include <linux/string.h>
-#include <linux/mm.h>
+#include <os/string.h>
+#include <os/mm.h>
 #include <asm/apic.h>
-#include <linux/spinlock.h>
+#include <os/spinlock.h>
 
 /** Physical-memory-manager state. */
 mem_info_t pmm;

@@ -17,7 +17,7 @@
 
 #ifndef __ASSEMBLER__
 
-#include <linux/types.h>
+#include <os/types.h>
 
 typedef struct e820memmap {
 	uint64_t base_address;
